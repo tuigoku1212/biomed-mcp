@@ -1,0 +1,119 @@
+{
+  "header": {
+    "type": "esummary",
+    "version": "0.3"
+  },
+  "result": {
+    "uids": [
+      "90000001",
+      "90000002",
+      "90000003"
+    ],
+    "90000001": {
+      "uid": "90000001",
+      "pubdate": "2024 Mar",
+      "epubdate": "2024 Jan 18",
+      "source": "J Example Immunother",
+      "authors": [
+        {"name": "Nguyen AT", "authtype": "Author", "clusterid": ""},
+        {"name": "Okafor BC", "authtype": "Author", "clusterid": ""},
+        {"name": "Lindqvist E", "authtype": "Author", "clusterid": ""},
+        {"name": "Moreau P", "authtype": "Author", "clusterid": ""},
+        {"name": "Tanaka H", "authtype": "Author", "clusterid": ""},
+        {"name": "Silva RM", "authtype": "Author", "clusterid": ""},
+        {"name": "Kowalski J", "authtype": "Author", "clusterid": ""},
+        {"name": "Haddad S", "authtype": "Author", "clusterid": ""}
+      ],
+      "lastauthor": "Haddad S",
+      "title": "Early cytokine release syndrome after CD19-directed CAR T-cell therapy: a retrospective cohort study.",
+      "sorttitle": "early cytokine release syndrome after cd19 directed car t cell therapy a retrospective cohort study",
+      "volume": "12",
+      "issue": "3",
+      "pages": "e008123",
+      "lang": ["eng"],
+      "nlmuniqueid": "999999901",
+      "issn": "",
+      "essn": "0000-0000",
+      "pubtype": ["Journal Article"],
+      "recordstatus": "PubMed - indexed for MEDLINE",
+      "pubstatus": "4",
+      "articleids": [
+        {"idtype": "pubmed", "idtypen": 1, "value": "90000001"},
+        {"idtype": "doi", "idtypen": 3, "value": "10.5555/example.2024.008123"},
+        {"idtype": "pmc", "idtypen": 8, "value": "PMC9900001"},
+        {"idtype": "pmcid", "idtypen": 5, "value": "pmc-id: PMC9900001;"}
+      ],
+      "history": [
+        {"pubstatus": "received", "date": "2023/09/02 00:00"},
+        {"pubstatus": "accepted", "date": "2023/12/20 00:00"}
+      ],
+      "references": [],
+      "attributes": ["Has Abstract"],
+      "pmcrefcount": 4,
+      "fulljournalname": "Journal of example immunotherapy",
+      "elocationid": "doi: 10.5555/example.2024.008123",
+      "doctype": "citation",
+      "srccontriblist": [],
+      "booktitle": "",
+      "medium": "",
+      "edition": "",
+      "publisherlocation": "",
+      "publishername": "",
+      "srcdate": "",
+      "reportnumber": "",
+      "availablefromurl": "",
+      "locationlabel": "",
+      "doccontriblist": [],
+      "docdate": "",
+      "bookname": "",
+      "chapter": "",
+      "sortpubdate": "2024/03/01 00:00",
+      "sortfirstauthor": "Nguyen AT",
+      "vernaculartitle": ""
+    },
+    "90000002": {
+      "uid": "90000002",
+      "pubdate": "2023 Nov 9",
+      "epubdate": "",
+      "source": "Example Hematol Rev",
+      "authors": [
+        {"name": "Example CAR-T Toxicity Consortium", "authtype": "CollectiveName", "clusterid": ""},
+        {"name": "Ibrahim F", "authtype": "Author", "clusterid": ""}
+      ],
+      "lastauthor": "Ibrahim F",
+      "title": "Grading and management of cytokine release syndrome and ICANS: a narrative review.",
+      "volume": "41",
+      "issue": "6",
+      "pages": "401-415",
+      "lang": ["eng"],
+      "pubtype": ["Journal Article", "Review"],
+      "articleids": [
+        {"idtype": "pubmed", "idtypen": 1, "value": "90000002"},
+        {"idtype": "doi", "idtypen": 3, "value": "10.5555/example.2023.0415"}
+      ],
+      "fulljournalname": "Example hematology reviews",
+      "sortpubdate": "2023/11/09 00:00"
+    },
+    "90000003": {
+      "uid": "90000003",
+      "pubdate": "2022",
+      "epubdate": "2022 Jun 30",
+      "source": "Example Cell Ther",
+      "authors": [
+        {"name": "Rossi G", "authtype": "Author", "clusterid": ""}
+      ],
+      "lastauthor": "Rossi G",
+      "title": "Serum IL-6 kinetics and &lt;i&gt;in vitro&lt;/i&gt; cytokine profiling as early markers of CRS.",
+      "volume": "8",
+      "issue": "",
+      "pages": "77-85",
+      "lang": ["eng"],
+      "pubtype": ["Journal Article"],
+      "articleids": [
+        {"idtype": "pubmed", "idtypen": 1, "value": "90000003"}
+      ],
+      "fulljournalname": "",
+      "sortpubdate": "2022/06/30 00:00"
+    }
+  }
+}

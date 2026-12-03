@@ -1,0 +1,218 @@
+{
+  "results": [
+    {
+      "entryType": "UniProtKB reviewed (Swiss-Prot)",
+      "primaryAccession": "P01308",
+      "uniProtkbId": "INS_HUMAN",
+      "organism": {
+        "scientificName": "Homo sapiens",
+        "commonName": "Human",
+        "taxonId": 9606,
+        "lineage": [
+          "Eukaryota",
+          "Metazoa",
+          "Chordata",
+          "Craniata",
+          "Vertebrata",
+          "Euteleostomi",
+          "Mammalia",
+          "Eutheria",
+          "Euarchontoglires",
+          "Primates",
+          "Haplorrhini",
+          "Catarrhini",
+          "Hominidae",
+          "Homo"
+        ]
+      },
+      "proteinDescription": {
+        "recommendedName": {
+          "fullName": {
+            "value": "Insulin"
+          }
+        },
+        "contains": [
+          {
+            "recommendedName": {
+              "fullName": {
+                "value": "Insulin B chain"
+              }
+            }
+          },
+          {
+            "recommendedName": {
+              "fullName": {
+                "value": "Insulin A chain"
+              }
+            }
+          }
+        ],
+        "flag": "Precursor"
+      },
+      "genes": [
+        {
+          "geneName": {
+            "value": "INS"
+          }
+        }
+      ],
+      "sequence": {
+        "length": 110
+      },
+      "extraAttributes": {
+        "uniParcId": "UPI00000017EA"
+      }
+    },
+    {
+      "entryType": "UniProtKB reviewed (Swiss-Prot)",
+      "primaryAccession": "P06213",
+      "uniProtkbId": "INSR_HUMAN",
+      "organism": {
+        "scientificName": "Homo sapiens",
+        "commonName": "Human",
+        "taxonId": 9606,
+        "lineage": [
+          "Eukaryota",
+          "Metazoa",
+          "Chordata",
+          "Craniata",
+          "Vertebrata",
+          "Euteleostomi",
+          "Mammalia",
+          "Eutheria",
+          "Euarchontoglires",
+          "Primates",
+          "Haplorrhini",
+          "Catarrhini",
+          "Hominidae",
+          "Homo"
+        ]
+      },
+      "proteinDescription": {
+        "recommendedName": {
+          "fullName": {
+            "value": "Insulin receptor"
+          },
+          "shortNames": [
+            {
+              "value": "IR"
+            }
+          ],
+          "ecNumbers": [
+            {
+              "value": "2.7.10.1"
+            }
+          ]
+        },
+        "cdAntigenNames": [
+          {
+            "value": "CD220"
+          }
+        ],
+        "contains": [
+          {
+            "recommendedName": {
+              "fullName": {
+                "value": "Insulin receptor subunit alpha"
+              }
+            }
+          },
+          {
+            "recommendedName": {
+              "fullName": {
+                "value": "Insulin receptor subunit beta"
+              }
+            }
+          }
+        ],
+        "flag": "Precursor"
+      },
+      "genes": [
+        {
+          "geneName": {
+            "value": "INSR"
+          }
+        }
+      ],
+      "sequence": {
+        "length": 1382
+      },
+      "extraAttributes": {
+        "uniParcId": "UPI000020324D"
+      }
+    },
+    {
+      "entryType": "UniProtKB reviewed (Swiss-Prot)",
+      "primaryAccession": "P14735",
+      "uniProtkbId": "IDE_HUMAN",
+      "organism": {
+        "scientificName": "Homo sapiens",
+        "commonName": "Human",
+        "taxonId": 9606,
+        "lineage": [
+          "Eukaryota",
+          "Metazoa",
+          "Chordata",
+          "Craniata",
+          "Vertebrata",
+          "Euteleostomi",
+          "Mammalia",
+          "Eutheria",
+          "Euarchontoglires",
+          "Primates",
+          "Haplorrhini",
+          "Catarrhini",
+          "Hominidae",
+          "Homo"
+        ]
+      },
+      "proteinDescription": {
+        "recommendedName": {
+          "fullName": {
+            "value": "Insulin-degrading enzyme"
+          },
+          "ecNumbers": [
+            {
+              "value": "3.4.24.56"
+            }
+          ]
+        },
+        "alternativeNames": [
+          {
+            "fullName": {
+              "value": "Abeta-degrading protease"
+            }
+          },
+          {
+            "fullName": {
+              "value": "Insulin protease"
+            },
+            "shortNames": [
+              {
+                "value": "Insulinase"
+              }
+            ]
+          },
+          {
+            "fullName": {
+              "value": "Insulysin"
+            }
+          }
+        ]
+      },
+      "genes": [
+        {
+          "geneName": {
+            "value": "IDE"
+          }
+        }
+      ],
+      "sequence": {
+        "length": 1019
+      },
+      "extraAttributes": {
+        "uniParcId": "UPI000013D6B6"
+      }
+    }
+  ]
+}

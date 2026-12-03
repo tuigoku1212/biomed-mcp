@@ -1,0 +1,27 @@
+name: Live API smoke test
+
+# Calls the real PubMed, ClinicalTrials.gov, UniProt and openFDA APIs to catch upstream
+# schema changes that the offline fixtures cannot. Weekly + on demand; not on every push.
+on:
+  schedule:
+    - cron: "23 2 * * 1"   # Monday 02:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.1
+        with:
+          python-version: "3.12"
+      - run: uv sync
+      - name: Live tests
+        env:
+          NCBI_EMAIL: ${{ secrets.NCBI_EMAIL }}       # optional, recommended by NCBI
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}   # optional, raises the rate limit
+        run: uv run pytest --live -m live -v

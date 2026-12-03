@@ -1,0 +1,106 @@
+<?xml version="1.0" ?>
+<!DOCTYPE PubmedArticleSet PUBLIC "-//NLM//DTD PubMedArticle, 1st January 2025//EN" "https://dtd.nlm.nih.gov/ncbi/pubmed/out/pubmed_250101.dtd">
+<PubmedArticleSet>
+<PubmedArticle>
+  <MedlineCitation Status="MEDLINE" Owner="NLM" IndexingMethod="Automated">
+    <PMID Version="1">90000001</PMID>
+    <DateCompleted>
+      <Year>2024</Year>
+      <Month>03</Month>
+      <Day>12</Day>
+    </DateCompleted>
+    <Article PubModel="Print-Electronic">
+      <Journal>
+        <ISSN IssnType="Electronic">0000-0000</ISSN>
+        <JournalIssue CitedMedium="Internet">
+          <Volume>12</Volume>
+          <Issue>3</Issue>
+          <PubDate>
+            <Year>2024</Year>
+            <Month>Mar</Month>
+          </PubDate>
+        </JournalIssue>
+        <Title>Journal of example immunotherapy</Title>
+        <ISOAbbreviation>J Example Immunother</ISOAbbreviation>
+      </Journal>
+      <ArticleTitle>Early cytokine release syndrome after CD19-directed CAR T-cell therapy: a retrospective cohort study.</ArticleTitle>
+      <Pagination>
+        <StartPage>e008123</StartPage>
+        <MedlinePgn>e008123</MedlinePgn>
+      </Pagination>
+      <ELocationID EIdType="doi" ValidYN="Y">10.5555/example.2024.008123</ELocationID>
+      <Abstract>
+        <AbstractText Label="BACKGROUND" NlmCategory="BACKGROUND">Cytokine release syndrome (CRS) is the most common acute toxicity of CD19-directed chimeric antigen receptor (CAR) T-cell therapy.</AbstractText>
+        <AbstractText Label="METHODS" NlmCategory="METHODS">We reviewed 212 adults treated at three centres and modelled time to CRS onset against baseline   tumour burden and peak IL-6.</AbstractText>
+        <AbstractText Label="RESULTS" NlmCategory="RESULTS">CRS of any grade occurred in 71% of patients; grade &#x2265;3 events were associated with higher peak IL-6 (<i>p</i>&lt;0.001) and CD4<sup>+</sup> expansion.</AbstractText>
+        <AbstractText Label="CONCLUSIONS" NlmCategory="CONCLUSIONS">Early IL-6 monitoring may identify patients who benefit from pre-emptive management.</AbstractText>
+        <CopyrightInformation>Synthetic test fixture; not a real publication.</CopyrightInformation>
+      </Abstract>
+      <AuthorList CompleteYN="Y">
+        <Author ValidYN="Y">
+          <LastName>Nguyen</LastName>
+          <ForeName>An Thi</ForeName>
+          <Initials>AT</Initials>
+          <AffiliationInfo>
+            <Affiliation>Department of Example Haematology, Example University Hospital.</Affiliation>
+          </AffiliationInfo>
+        </Author>
+        <Author ValidYN="Y">
+          <LastName>Okafor</LastName>
+          <ForeName>Bola C</ForeName>
+          <Initials>BC</Initials>
+        </Author>
+        <Author ValidYN="Y">
+          <CollectiveName>Example CAR-T Outcomes Network</CollectiveName>
+        </Author>
+      </AuthorList>
+      <Language>eng</Language>
+      <PublicationTypeList>
+        <PublicationType UI="D016428">Journal Article</PublicationType>
+        <PublicationType UI="D064888">Observational Study</PublicationType>
+      </PublicationTypeList>
+      <ArticleDate DateType="Electronic">
+        <Year>2024</Year>
+        <Month>01</Month>
+        <Day>18</Day>
+      </ArticleDate>
+    </Article>
+    <MedlineJournalInfo>
+      <Country>England</Country>
+      <MedlineTA>J Example Immunother</MedlineTA>
+      <NlmUniqueID>999999901</NlmUniqueID>
+    </MedlineJournalInfo>
+    <MeshHeadingList>
+      <MeshHeading>
+        <DescriptorName UI="D000080424" MajorTopicYN="Y">Cytokine Release Syndrome</DescriptorName>
+        <QualifierName UI="Q000209" MajorTopicYN="N">etiology</QualifierName>
+      </MeshHeading>
+      <MeshHeading>
+        <DescriptorName UI="D000078404" MajorTopicYN="N">Immunotherapy, Adoptive</DescriptorName>
+      </MeshHeading>
+      <MeshHeading>
+        <DescriptorName UI="D015850" MajorTopicYN="N">Interleukin-6</DescriptorName>
+      </MeshHeading>
+    </MeshHeadingList>
+    <KeywordList Owner="NOTNLM">
+      <Keyword MajorTopicYN="N">CAR T-cell therapy</Keyword>
+      <Keyword MajorTopicYN="N">cytokine release syndrome</Keyword>
+    </KeywordList>
+  </MedlineCitation>
+  <PubmedData>
+    <History>
+      <PubMedPubDate PubStatus="received">
+        <Year>2023</Year>
+        <Month>9</Month>
+        <Day>2</Day>
+      </PubMedPubDate>
+    </History>
+    <PublicationStatus>ppublish</PublicationStatus>
+    <ArticleIdList>
+      <ArticleId IdType="pubmed">90000001</ArticleId>
+      <ArticleId IdType="pmc">PMC9900001</ArticleId>
+      <ArticleId IdType="doi">10.5555/example.2024.008123</ArticleId>
+    </ArticleIdList>
+  </PubmedData>
+</PubmedArticle>
+</PubmedArticleSet>

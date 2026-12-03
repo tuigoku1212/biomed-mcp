@@ -1,0 +1,23 @@
+{
+  "header": {
+    "type": "esearch",
+    "version": "0.3"
+  },
+  "esearchresult": {
+    "count": "1873",
+    "retmax": "3",
+    "retstart": "0",
+    "idlist": [
+      "90000001",
+      "90000002",
+      "90000003"
+    ],
+    "translationset": [
+      {
+        "from": "cytokine release syndrome",
+        "to": "\"cytokine release syndrome\"[MeSH Terms] OR (\"cytokine\"[All Fields] AND \"release\"[All Fields] AND \"syndrome\"[All Fields]) OR \"cytokine release syndrome\"[All Fields]"
+      }
+    ],
+    "querytranslation": "\"CAR-T\"[All Fields] AND (\"cytokine release syndrome\"[MeSH Terms] OR (\"cytokine\"[All Fields] AND \"release\"[All Fields] AND \"syndrome\"[All Fields]) OR \"cytokine release syndrome\"[All Fields])"
+  }
+}

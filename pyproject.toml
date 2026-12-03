@@ -1,0 +1,95 @@
+[project]
+name = "biomed-mcp"
+version = "0.1.0"
+description = "MCP server giving LLM agents typed, citable tools over PubMed, ClinicalTrials.gov, UniProt and openFDA."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "tuigoku1212" }]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "llm",
+    "agents",
+    "pubmed",
+    "clinicaltrials",
+    "uniprot",
+    "openfda",
+    "bioinformatics",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+dependencies = [
+    # FastMCP lives at `mcp.server.fastmcp` in the 1.x line; 2.x renamed it to MCPServer.
+    "mcp>=1.26,<2",
+    "httpx>=0.27",
+    "pydantic>=2.7",
+    "defusedxml>=0.7.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/tuigoku1212/biomed-mcp"
+Issues = "https://github.com/tuigoku1212/biomed-mcp/issues"
+Changelog = "https://github.com/tuigoku1212/biomed-mcp/blob/main/CHANGELOG.md"
+
+[project.scripts]
+biomed-mcp = "biomed_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/biomed_mcp"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "respx>=0.22",
+    "ruff>=0.8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra --strict-markers"
+markers = ["live: calls the real public APIs (skipped unless pytest is run with --live)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific
+    "ASYNC", # flake8-async
+    "PT",  # flake8-pytest-style
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["biomed_mcp"]
+
+[tool.ruff.format]
+quote-style = "double"

@@ -1,0 +1,326 @@
+{
+  "totalCount": 74,
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06120881",
+          "orgStudyIdInfo": {
+            "id": "23-39745"
+          },
+          "organization": {
+            "fullName": "University of California, San Francisco",
+            "class": "OTHER"
+          },
+          "briefTitle": "Precision Dosing of Metformin in Youth With T2D",
+          "officialTitle": "Pilot Study of Precision Dosing of Metformin in Youth With Type 2 Diabetes (PRECISE_T2D)",
+          "acronym": "PRECISE_T2D"
+        },
+        "statusModule": {
+          "statusVerifiedDate": "2025-12",
+          "overallStatus": "RECRUITING",
+          "expandedAccessInfo": {
+            "hasExpandedAccess": false
+          },
+          "startDateStruct": {
+            "date": "2024-04-25",
+            "type": "ACTUAL"
+          },
+          "primaryCompletionDateStruct": {
+            "date": "2026-12-31",
+            "type": "ESTIMATED"
+          },
+          "completionDateStruct": {
+            "date": "2026-12-31",
+            "type": "ESTIMATED"
+          },
+          "studyFirstSubmitDate": "2023-11-01",
+          "studyFirstSubmitQcDate": "2023-11-01",
+          "studyFirstPostDateStruct": {
+            "date": "2023-11-07",
+            "type": "ACTUAL"
+          },
+          "lastUpdateSubmitDate": "2025-12-19",
+          "lastUpdatePostDateStruct": {
+            "date": "2025-12-23",
+            "type": "ACTUAL"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "responsibleParty": {
+            "type": "SPONSOR"
+          },
+          "leadSponsor": {
+            "name": "University of California, San Francisco",
+            "class": "OTHER"
+          },
+          "collaborators": [
+            {
+              "name": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)",
+              "class": "NIH"
+            }
+          ]
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Type 2 Diabetes"
+          ],
+          "keywords": [
+            "Type 2 Diabetes",
+            "metformin",
+            "pediatric"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "EARLY_PHASE1"
+          ],
+          "designInfo": {
+            "allocation": "RANDOMIZED",
+            "interventionModel": "PARALLEL",
+            "primaryPurpose": "TREATMENT",
+            "maskingInfo": {
+              "masking": "TRIPLE",
+              "whoMasked": [
+                "PARTICIPANT",
+                "CARE_PROVIDER",
+                "INVESTIGATOR"
+              ]
+            }
+          },
+          "enrollmentInfo": {
+            "count": 20,
+            "type": "ESTIMATED"
+          }
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Metformin",
+              "description": "Participants will receive either 2700mg of metformin/day (1350mg twice a day) or 2000mg of metformin/day (1000mg twice a day, standard of care). The study ...",
+              "armGroupLabels": [
+                "Active Comparator",
+                "Experimental"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07374328",
+          "orgStudyIdInfo": {
+            "id": "TRED"
+          },
+          "organization": {
+            "fullName": "Second Affiliated Hospital of Guangzhou Medical University",
+            "class": "OTHER"
+          },
+          "briefTitle": "Triple Hypoglycemic Regimens In Patients With Newly Diagnosed Type 2 Diabetes Mellitus",
+          "officialTitle": "Comparison Of Two Triple Hypoglycemic Regimens In Achieving Glycemic Control And Diabetes Remission In Hospitalized Patients With Newly Diagnosed Type 2 Diabetes Mellitus: A Multicenter, Randomized, Clinical Study",
+          "acronym": "TRED"
+        },
+        "statusModule": {
+          "statusVerifiedDate": "2026-01",
+          "overallStatus": "RECRUITING",
+          "expandedAccessInfo": {
+            "hasExpandedAccess": false
+          },
+          "startDateStruct": {
+            "date": "2025-06-01",
+            "type": "ACTUAL"
+          },
+          "primaryCompletionDateStruct": {
+            "date": "2026-05-31",
+            "type": "ESTIMATED"
+          },
+          "completionDateStruct": {
+            "date": "2026-08-31",
+            "type": "ESTIMATED"
+          },
+          "studyFirstSubmitDate": "2025-12-11",
+          "studyFirstSubmitQcDate": "2026-01-25",
+          "studyFirstPostDateStruct": {
+            "date": "2026-01-28",
+            "type": "ACTUAL"
+          },
+          "lastUpdateSubmitDate": "2026-01-25",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-01-28",
+            "type": "ACTUAL"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "responsibleParty": {
+            "type": "SPONSOR"
+          },
+          "leadSponsor": {
+            "name": "Second Affiliated Hospital of Guangzhou Medical University",
+            "class": "OTHER"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Type 2 Diabetes"
+          ],
+          "keywords": [
+            "triple regimen",
+            "diabetes",
+            "remission"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ],
+          "designInfo": {
+            "allocation": "RANDOMIZED",
+            "interventionModel": "PARALLEL",
+            "primaryPurpose": "TREATMENT",
+            "maskingInfo": {
+              "masking": "SINGLE",
+              "whoMasked": [
+                "PARTICIPANT"
+              ]
+            }
+          },
+          "enrollmentInfo": {
+            "count": 240,
+            "type": "ESTIMATED"
+          }
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Semaglutide (1 Mg Dose)",
+              "description": "0.25 mg per week in the first month, 0.5 mg per week in the second month, and 1.0mg of semaglutide per week from the 3rd to the 8th month.",
+              "armGroupLabels": [
+                "Semaglutide group: patients receive semaglutide treatment."
+              ]
+            },
+            {
+              "type": "DRUG",
+              "name": "Sitagliptin (DPP4 inhibitor)",
+              "description": "Sitagliptin 0.1g per day.",
+              "armGroupLabels": [
+                "Oral medication group: patients receive triple hypoglycemic oral medications."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06932874",
+          "orgStudyIdInfo": {
+            "id": "2025-0408"
+          },
+          "organization": {
+            "fullName": "China National Center for Cardiovascular Diseases",
+            "class": "OTHER_GOV"
+          },
+          "briefTitle": "Metformin Hydrochloride Sustained-release Tablets (Ⅲ) in Patients With Type 2 Diabetes Mellitus Complicated With Coronary Heart Disease",
+          "officialTitle": "Study on the Efficacy and Safety of Metformin Hydrochloride Dicarboxylate Sustained-release Tablets (Ⅲ) in Patients With Type 2 Diabetes Mellitus Complicated With Coronary Heart Disease: An Open, Randomized Controlled Trial"
+        },
+        "statusModule": {
+          "statusVerifiedDate": "2025-04",
+          "overallStatus": "RECRUITING",
+          "expandedAccessInfo": {
+            "hasExpandedAccess": false
+          },
+          "startDateStruct": {
+            "date": "2025-03-04",
+            "type": "ACTUAL"
+          },
+          "primaryCompletionDateStruct": {
+            "date": "2026-12-31",
+            "type": "ESTIMATED"
+          },
+          "completionDateStruct": {
+            "date": "2026-12-31",
+            "type": "ESTIMATED"
+          },
+          "studyFirstSubmitDate": "2025-04-10",
+          "studyFirstSubmitQcDate": "2025-04-10",
+          "studyFirstPostDateStruct": {
+            "date": "2025-04-17",
+            "type": "ACTUAL"
+          },
+          "lastUpdateSubmitDate": "2025-04-26",
+          "lastUpdatePostDateStruct": {
+            "date": "2025-04-30",
+            "type": "ACTUAL"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "responsibleParty": {
+            "type": "PRINCIPAL_INVESTIGATOR"
+          },
+          "leadSponsor": {
+            "name": "China National Center for Cardiovascular Diseases",
+            "class": "OTHER_GOV"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Atherosclerotic Heart Disease",
+            "Type 2 Diabetes"
+          ],
+          "keywords": [
+            "Type 2 diabetes",
+            "coronary atherosclerotic heart disease",
+            "metformin hydrochloride sustained-release tablets (Ⅲ)"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE4"
+          ],
+          "designInfo": {
+            "allocation": "RANDOMIZED",
+            "interventionModel": "PARALLEL",
+            "primaryPurpose": "TREATMENT",
+            "maskingInfo": {
+              "masking": "NONE"
+            }
+          },
+          "enrollmentInfo": {
+            "count": 356,
+            "type": "ESTIMATED"
+          }
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Glucophage (Metformin Hydrochloride Tablets)",
+              "description": "Metformin hydrochloride tablets combined with other oral hypoglycemic drugs for 24 weeks treatment.",
+              "armGroupLabels": [
+                "Glucophage (Metformin Hydrochloride Tablets)"
+              ]
+            },
+            {
+              "type": "DRUG",
+              "name": "New sustained-release metformin tablets (Ⅲ)",
+              "description": "The experimental group received treatment with New Metformin Sustained-release Tablets (Ⅲ) combined with other oral hypoglycemic drugs for 24 weeks.",
+              "armGroupLabels": [
+                "New type of metformin sustained-release tablets (Ⅲ)"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "nextPageToken": "ZVNj7o2Elu8o3lp9CcCtpqbumpOQJJxtYvag2PwW"
+}

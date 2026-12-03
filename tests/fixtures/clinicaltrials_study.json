@@ -1,0 +1,240 @@
+{
+  "protocolSection": {
+    "identificationModule": {
+      "nctId": "NCT06120881",
+      "orgStudyIdInfo": {
+        "id": "23-39745"
+      },
+      "organization": {
+        "fullName": "University of California, San Francisco",
+        "class": "OTHER"
+      },
+      "briefTitle": "Precision Dosing of Metformin in Youth With T2D",
+      "officialTitle": "Pilot Study of Precision Dosing of Metformin in Youth With Type 2 Diabetes (PRECISE_T2D)",
+      "acronym": "PRECISE_T2D"
+    },
+    "statusModule": {
+      "statusVerifiedDate": "2025-12",
+      "overallStatus": "RECRUITING",
+      "expandedAccessInfo": {
+        "hasExpandedAccess": false
+      },
+      "startDateStruct": {
+        "date": "2024-04-25",
+        "type": "ACTUAL"
+      },
+      "primaryCompletionDateStruct": {
+        "date": "2026-12-31",
+        "type": "ESTIMATED"
+      },
+      "completionDateStruct": {
+        "date": "2026-12-31",
+        "type": "ESTIMATED"
+      },
+      "studyFirstSubmitDate": "2023-11-01",
+      "studyFirstSubmitQcDate": "2023-11-01",
+      "studyFirstPostDateStruct": {
+        "date": "2023-11-07",
+        "type": "ACTUAL"
+      },
+      "lastUpdateSubmitDate": "2025-12-19",
+      "lastUpdatePostDateStruct": {
+        "date": "2025-12-23",
+        "type": "ACTUAL"
+      }
+    },
+    "sponsorCollaboratorsModule": {
+      "responsibleParty": {
+        "type": "SPONSOR"
+      },
+      "leadSponsor": {
+        "name": "University of California, San Francisco",
+        "class": "OTHER"
+      },
+      "collaborators": [
+        {
+          "name": "National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)",
+          "class": "NIH"
+        }
+      ]
+    },
+    "oversightModule": {
+      "oversightHasDmc": false,
+      "isFdaRegulatedDrug": true,
+      "isFdaRegulatedDevice": false,
+      "isUsExport": true
+    },
+    "descriptionModule": {
+      "briefSummary": "The purpose of this study to compare the typically prescribed dose of metformin (1000mg twice a day) with a higher dose of metformin (1350mg twice a day).",
+      "detailedDescription": "Based on the investigators previous studies of young people who take metformin, the study team found that young people's bodies process metformin faster than older people and young people may need higher doses of metformin for the best treatment outcomes. The purpose of this study is to compare the ..."
+    },
+    "conditionsModule": {
+      "conditions": [
+        "Type 2 Diabetes"
+      ],
+      "keywords": [
+        "Type 2 Diabetes",
+        "metformin",
+        "pediatric"
+      ]
+    },
+    "designModule": {
+      "studyType": "INTERVENTIONAL",
+      "phases": [
+        "EARLY_PHASE1"
+      ],
+      "designInfo": {
+        "allocation": "RANDOMIZED",
+        "interventionModel": "PARALLEL",
+        "primaryPurpose": "TREATMENT",
+        "maskingInfo": {
+          "masking": "TRIPLE",
+          "whoMasked": [
+            "PARTICIPANT",
+            "CARE_PROVIDER",
+            "INVESTIGATOR"
+          ]
+        }
+      },
+      "enrollmentInfo": {
+        "count": 20,
+        "type": "ESTIMATED"
+      }
+    },
+    "armsInterventionsModule": {
+      "armGroups": [
+        {
+          "label": "Experimental",
+          "type": "EXPERIMENTAL",
+          "description": "1350mg metformin twice per day",
+          "interventionNames": [
+            "Drug: Metformin"
+          ]
+        },
+        {
+          "label": "Active Comparator",
+          "type": "ACTIVE_COMPARATOR",
+          "description": "1000mg metformin twice per day",
+          "interventionNames": [
+            "Drug: Metformin"
+          ]
+        }
+      ],
+      "interventions": [
+        {
+          "type": "DRUG",
+          "name": "Metformin",
+          "description": "Participants will receive either 2700mg of metformin/day (1350mg twice a day) or 2000mg of metformin/day (1000mg twice a day, standard of care). The study ...",
+          "armGroupLabels": [
+            "Active Comparator",
+            "Experimental"
+          ]
+        }
+      ]
+    },
+    "outcomesModule": {
+      "primaryOutcomes": [
+        {
+          "measure": "Acceptability of Higher Metformin Dose measured with the Acceptability of Intervention Measure (AIM)",
+          "description": "The perception that a higher dose of Metformin is agreeable or satisfactory measured with the 4-item Acceptability of ...",
+          "timeFrame": "Measured at 3 months"
+        },
+        {
+          "measure": "Feasibility of Higher Metformin Dose measured with the Feasibility of Intervention Measure (FIM)",
+          "description": "The extent to which a higher dose Metformin study can be successfully carried out measured with 4-item Feasibility of ...",
+          "timeFrame": "Measured at 3 months"
+        }
+      ],
+      "secondaryOutcomes": [
+        {
+          "measure": "Glycemic Change",
+          "description": "Change in serum HbA1C at 3 months adjusted for the baseline value youth with T2D on higher dose of metformin compared ...",
+          "timeFrame": "Baseline (0) to 3 months"
+        },
+        {
+          "measure": "Time in target glucose range",
+          "description": "Time spent in target glucose range of 70 to 180 mg/dL",
+          "timeFrame": "Baseline (0) to 3 months"
+        },
+        {
+          "measure": "Time above high glucose range",
+          "description": "Percent of readings and time \\>250 mg/dL",
+          "timeFrame": "Baseline (0) to 3 months"
+        },
+        {
+          "measure": "Time above glucose range",
+          "description": "Percent of readings and time 181-250 mg/dL",
+          "timeFrame": "Baseline (0) to 3 months"
+        },
+        {
+          "measure": "Time in glucose range",
+          "description": "Percent of readings and time 70-180 mg/dL",
+          "timeFrame": "Baseline (0) to 3 months"
+        },
+        {
+          "measure": "Time below glucose range",
+          "description": "Percent of readings and time 54-69 mg/dL",
+          "timeFrame": "Baseline (0) to 3 months"
+        },
+        {
+          "measure": "Time below low glucose range",
+          "description": "Percent of readings and time \\<54 mg/dl",
+          "timeFrame": "Baseline (0) to 3 months"
+        },
+        {
+          "measure": "Glucose management indicator",
+          "description": "Continuous glucose monitoring (CGM) metric that indicates average blood glucose.\n\nGlucose Management Indicator (GMI) ...",
+          "timeFrame": "Baseline (0) to 3 months"
+        },
+        {
+          "measure": "Co-efficient of variation of glucose",
+          "description": "CGM metric that measures variability in CGM values",
+          "timeFrame": "Baseline (0) to 3 months"
+        }
+      ]
+    },
+    "eligibilityModule": {
+      "eligibilityCriteria": "Inclusion Criteria:\n\n* Age 10-21 years\n* Provider diagnosis of T2D\n* Stable medication regimen for 2 weeks before screening visit (No addition or removal of medications and no more than 20% change in insulin dose)\n* ≥ 1 month from T2D diagnosis\n* Taking regular metformin (not extended-release formula)\n* Ability to wear CGM for a total of 6 weeks while in the study.\n* English or Spanish speakers.\n* Willing to abide by recommendations and study procedures.\n* Willing and able to sign the Informed Consent Form (ICF) and/or has a parent or guardian willing and able to sign the ICF.\n* Participant and parent(s)/guardian(s) willingness to participate in all training sessions as directed by study staff. Written informed consent (and assent when applicable) obtained from subject or subject's legal representative and ability for subject to comply with the requirements of the study.\n\nExclusion Criteria:\n\n* Pancreatic autoantibody positivity (GAD-65, insulin, IA-2, ICA 512, Zn-T8).\n* Known history of ongoing renal or hepatic disease.\n* Known history of significant mental illness or developmental delay impacting the ability to complete study activities independently.",
+      "healthyVolunteers": true,
+      "sex": "ALL",
+      "minimumAge": "10 Years",
+      "maximumAge": "21 Years",
+      "stdAges": [
+        "CHILD",
+        "ADULT"
+      ]
+    },
+    "contactsLocationsModule": {
+      "locations": [
+        {
+          "facility": "UCSF Benioff Children's Hospital Oakland, Pediatric Diabetes Clinic",
+          "status": "RECRUITING",
+          "city": "Oakland",
+          "state": "California",
+          "zip": "94609",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 37.80437,
+            "lon": -122.2708
+          }
+        },
+        {
+          "facility": "UCSF Benioff Children's Hospital San Francisco, Madison Clinic for Pediatric Diabetes",
+          "status": "RECRUITING",
+          "city": "San Francisco",
+          "state": "California",
+          "zip": "94158",
+          "country": "United States",
+          "geoPoint": {
+            "lat": 37.77493,
+            "lon": -122.41942
+          }
+        }
+      ]
+    },
+    "ipdSharingStatementModule": {
+      "ipdSharing": "NO"
+    }
+  },
+  "hasResults": false
+}
