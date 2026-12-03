@@ -215,7 +215,12 @@ async def _eutils_get(
     client: httpx.AsyncClient, endpoint: str, params: dict[str, str]
 ) -> httpx.Response:
     response = await _http.get(
-        client, f"{EUTILS_BASE}/{endpoint}", source=SOURCE, params=params, limiter=ncbi_limiter()
+        client,
+        f"{EUTILS_BASE}/{endpoint}",
+        source=SOURCE,
+        params=params,
+        limiter=ncbi_limiter(),
+        cacheable=_cacheable,
     )
     if response.url.host.startswith("misuse."):
         raise UpstreamError(
@@ -225,6 +230,20 @@ async def _eutils_get(
             "wait a while and try again.",
         )
     return response
+
+
+def _cacheable(response: httpx.Response) -> bool:
+    """Keep E-utilities' HTTP-200 error bodies (some are transient backend failures) uncached."""
+    if not response.content.lstrip().startswith(b"{"):
+        return True  # XML from efetch
+    try:
+        data = response.json()
+    except ValueError:
+        return False
+    if not isinstance(data, dict) or data.get("error"):
+        return False
+    result = data.get("esearchresult")
+    return not (isinstance(result, dict) and result.get("ERROR"))
 
 
 async def _eutils_json(

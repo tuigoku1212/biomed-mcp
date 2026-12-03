@@ -1,18 +1,19 @@
-"""Shared HTTP plumbing: client construction, bounded retries and error mapping.
+"""Shared HTTP plumbing: client construction, caching, bounded retries and error mapping.
 
-Every source module funnels its requests through :func:`get`, so timeouts, rate-limit retries
-and HTTP status handling behave the same way everywhere and always surface as
-:class:`~biomed_mcp.errors.BiomedError` subclasses with model-readable messages. Error messages
-never echo request URLs, so API keys passed as query parameters cannot leak into a transcript.
+Every source module funnels its requests through :func:`get`, so timeouts, rate-limit retries,
+the optional on-disk response cache (:mod:`biomed_mcp._cache`) and HTTP status handling behave
+the same way everywhere and always surface as :class:`~biomed_mcp.errors.BiomedError`
+subclasses with model-readable messages. Error messages never echo request URLs, so API keys
+passed as query parameters cannot leak into a transcript.
 """
 
 import asyncio
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from typing import Any
 
 import httpx
 
-from biomed_mcp import __version__
+from biomed_mcp import __version__, _cache
 from biomed_mcp.errors import InvalidInputError, NotFoundError, UpstreamError
 from biomed_mcp.ratelimit import RateLimiter
 
@@ -42,17 +43,28 @@ async def get(
     params: Mapping[str, Any] | None = None,
     limiter: RateLimiter | None = None,
     not_found: str | None = None,
+    cacheable: Callable[[httpx.Response], bool] | None = None,
 ) -> httpx.Response:
     """GET ``url`` with retries on 429/5xx; raise a :class:`BiomedError` on failure.
 
-    ``not_found`` is the message used when the server answers 404.
+    ``not_found`` is the message used when the server answers 404. When the response cache is
+    enabled, a fresh cached copy is returned without touching the network (or the rate limiter),
+    and successful responses are stored; ``cacheable`` lets a source veto storing a response
+    whose body reports an error despite HTTP 200.
     """
+    request = client.build_request("GET", url, params=params)
+    cache = _cache.ResponseCache.from_env()
+    if cache is not None:
+        cached = await asyncio.to_thread(cache.load, request)
+        if cached is not None:
+            return cached
+
     attempt = 0
     while True:
         if limiter is not None:
             await limiter.acquire()
         try:
-            response = await client.get(url, params=params)
+            response = await client.send(request)
         except httpx.TimeoutException as exc:
             raise UpstreamError(
                 source,
@@ -72,6 +84,12 @@ async def get(
             continue
 
         _raise_for_status(response, source, not_found)
+        if (
+            cache is not None
+            and _cache.cacheable(response)
+            and (cacheable is None or cacheable(response))
+        ):
+            await asyncio.to_thread(cache.store, request, response)
         return response
 
 

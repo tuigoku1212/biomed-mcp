@@ -12,7 +12,7 @@ from typing import Any
 
 import pytest
 
-from biomed_mcp import _http, pubmed
+from biomed_mcp import _cache, _http, pubmed
 from biomed_mcp.ratelimit import RateLimiter
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -46,7 +46,13 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
 
 @pytest.fixture(autouse=True)
 def _offline_defaults(monkeypatch: pytest.MonkeyPatch, request: pytest.FixtureRequest) -> None:
-    """Make offline tests deterministic and fast: no ambient API keys, no real waiting."""
+    """Make offline tests deterministic and fast: no ambient API keys, no real waiting.
+
+    The response cache is switched off for every test (live ones included, so they always reach
+    the real APIs); cache tests enable it explicitly.
+    """
+    for var in (_cache.CACHE_DIR_ENV, _cache.CACHE_TTL_ENV):
+        monkeypatch.delenv(var, raising=False)
     if "live" in request.keywords:
         return
     for var in ("NCBI_API_KEY", "NCBI_EMAIL", "OPENFDA_API_KEY"):
