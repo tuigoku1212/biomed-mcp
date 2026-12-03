@@ -286,6 +286,20 @@ async def test_full_text_section_filter_by_title_number_or_abstract(article):
     assert "71% of simulated patients" not in picked.text  # parent section text not included
 
 
+async def test_full_text_outline_numbers_match_exactly(article):
+    discussion = await get_europepmc_full_text("PMC9900011", sections=["4."])
+    nested = await get_europepmc_full_text("PMC9900011", sections=["2.2.1", "1"])
+
+    assert [line for line in discussion.text.splitlines() if line.startswith("##")] == [
+        "## 4 Discussion"
+    ]
+    # "1" selects section 1 only, not every section with a 1 in its number or title.
+    assert [line for line in nested.text.splitlines() if line.startswith("##")] == [
+        "## 1 Introduction",
+        "#### 2.2.1 Sensitivity analyses",
+    ]
+
+
 async def test_full_text_reports_sections_that_do_not_exist(article):
     with pytest.raises(InvalidInputError) as info:
         await get_europepmc_full_text("PMC9900011", sections=["limitations"])
@@ -393,7 +407,7 @@ async def test_full_text_rejects_non_pmcids(bad):
     [
         {"max_chars": 999},
         {"max_chars": 100001},
-        {"sections": ["x"]},
+        {"sections": ["  "]},
         {"sections": [f"part {i}" for i in range(21)]},
     ],
 )

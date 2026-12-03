@@ -39,6 +39,7 @@ _ABSTRACT_BREAK = re.compile(r"</?(?:p|br|div)\b[^>]*>", re.IGNORECASE)
 # PMC wraps formulas in a full LaTeX document; keep only the maths.
 _TEX_DOCUMENT = re.compile(r"\\begin\{document\}(.*?)\\end\{document\}", re.DOTALL)
 _XLINK_HREF = "{http://www.w3.org/1999/xlink}href"
+_OUTLINE_NUMBER = re.compile(r"^\d+(?:\.\d+)*\.?$")
 
 _FLOATS = frozenset({"fig", "table-wrap"})
 _FLOAT_GROUPS = frozenset({"fig-group", "table-wrap-group"})
@@ -83,7 +84,7 @@ def _as_list(value: Any) -> Any:
 
 
 _SectionNames = Annotated[
-    list[Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=100)]],
+    list[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]],
     Field(max_length=20),
 ]
 
@@ -229,7 +230,7 @@ async def get_europepmc_full_text(
         BeforeValidator(_as_list),
         Field(
             description="Only these parts: words from section titles, matched case-insensitively "
-            "(e.g. ['methods', 'results']), outline numbers (e.g. '2.1') or 'abstract'. "
+            "(e.g. ['methods', 'results']), outline numbers (e.g. '2', '3.1') or 'abstract'. "
             "Default: the whole article.",
         ),
     ] = None,
@@ -656,8 +657,11 @@ def _render_items(
 
 
 def _matches(section: _Section, wanted: list[str]) -> bool:
+    """Outline numbers ('3', '3.1.') match exactly; anything else is a title substring."""
     title = section.title.lower()
-    return any(w.strip(".") == section.number or w in title for w in wanted)
+    return any(
+        w.rstrip(".") == section.number if _OUTLINE_NUMBER.match(w) else w in title for w in wanted
+    )
 
 
 def _wants_abstract(wanted: list[str]) -> bool:
