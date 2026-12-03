@@ -6,6 +6,44 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-03
+
+### Added
+
+- Europe PMC tools (`europepmc.py`):
+  - `search_europepmc`: Europe PMC REST search over PubMed/MEDLINE, PubMed Central, preprints and
+    other sources, with `core`/`lite` result types, cursor pagination (`cursor` / `next_cursor`)
+    and an `open_access_only` filter (`OPEN_ACCESS:y AND HAS_FT:y`). Returns compact records with
+    id, source, PMID/PMCID/DOI, title, first authors, journal, year, open-access flag, a short
+    abstract and a Europe PMC URL.
+  - `get_europepmc_full_text`: fetches `/{PMCID}/fullTextXML` and turns the JATS XML into clean,
+    Markdown-style text (title, abstract, then body and back-matter sections under numbered
+    headings, nested sections flattened) plus a section `outline` and metadata (PMID, DOI,
+    journal, year, licence). Tables, figures and references are opt-in; `sections` selects parts
+    by title words, outline numbers or `abstract`; `max_chars` caps the text with the usual
+    `[truncated ...]` marker. Articles without open-access full text return a not-found error
+    that explains how to proceed.
+- Opt-in on-disk response cache shared by every source, hooked into `_http.get`
+  (`BIOMED_MCP_CACHE_DIR`, `BIOMED_MCP_CACHE_TTL` with a 24 h default). Only successful,
+  unredirected, well-formed responses are stored, never errors; entries are keyed by method, URL
+  and sorted query parameters (credentials excluded), written atomically, and ignored when
+  expired or corrupt. Cache hits skip the network and the NCBI rate limiter.
+- Live smoke tests for Europe PMC (search, open-access filter, cursor paging, full text, section
+  selection and not-found mapping), run by the weekly live workflow.
+- Europe PMC example in `examples/direct_calls.py` and the README.
+
+### Changed
+
+- `_http.get` sends a prebuilt request and accepts a `cacheable` predicate so a source can keep
+  error bodies that arrive with HTTP 200 out of the cache; PubMed uses it for E-utilities errors.
+- Server instructions mention Europe PMC and the outline/`sections` workflow for full text.
+
+### Notes
+
+- The Europe PMC test fixtures are hand-built after the documented Europe PMC REST (search JSON)
+  and JATS (`fullTextXML`) formats, with synthetic records, because the development sandbox could
+  not reach the live API. The live workflow is their first check against real responses.
+
 ## [0.1.0] - 2026-12-03
 
 ### Added
@@ -26,5 +64,6 @@ All notable changes to this project are documented here. The format follows
   plus an optional live smoke test (`pytest --live -m live`).
 - GitHub Actions CI on Python 3.11, 3.12 and 3.13 (ruff lint, ruff format, pytest).
 
-[Unreleased]: https://github.com/tuigoku1212/biomed-mcp/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/tuigoku1212/biomed-mcp/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/tuigoku1212/biomed-mcp/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/tuigoku1212/biomed-mcp/releases/tag/v0.1.0
