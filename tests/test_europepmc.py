@@ -28,7 +28,7 @@ def article(respx_mock):
 async def test_search_returns_compact_citable_records(respx_mock):
     route = respx_mock.get(SEARCH).respond(json=load_json("europepmc_search_core.json"))
 
-    result = await search_europepmc("  CAR-T IL-6 kinetics ", max_results=3)
+    result = await search_europepmc("  CAR-T IL-6 kinetics ", max_results=3, include_abstracts=True)
 
     params = route.calls.last.request.url.params
     assert params["query"] == "CAR-T IL-6 kinetics"
@@ -330,6 +330,43 @@ async def test_full_text_not_open_access_is_a_helpful_not_found(respx_mock):
     assert message.startswith("[Europe PMC] Europe PMC has no open-access full text for PMC9900012")
     assert "is_open_access" in message
     assert "get_pubmed_abstract" in message
+
+
+async def test_search_defaults_to_the_fast_lite_result_type(respx_mock):
+    route = respx_mock.get(SEARCH).respond(json=load_json("europepmc_search_lite.json"))
+
+    await search_europepmc("CAR-T IL-6 kinetics", max_results=3)
+
+    assert route.calls.last.request.url.params["resultType"] == "lite"
+
+
+async def test_full_text_server_error_mentions_missing_open_access(respx_mock):
+    # Europe PMC answers some PMCIDs without open-access full text with an HTML 500 page.
+    respx_mock.get(f"{API}/PMC9900012/fullTextXML").respond(500, html="<html>error</html>")
+
+    with pytest.raises(UpstreamError) as info:
+        await get_europepmc_full_text("PMC9900012")
+
+    message = str(info.value)
+    assert message.startswith("[Europe PMC] ")
+    assert "is_open_access" in message
+    assert "get_pubmed_abstract" in message
+
+
+async def test_full_text_finds_references_inside_the_body(respx_mock):
+    respx_mock.get(FULL_TEXT).respond(
+        content=b"""<article><front><article-meta><title-group><article-title>T</article-title>
+        </title-group></article-meta></front><body><sec><title>Results</title><p>Found.</p></sec>
+        <sec><title>References</title><ref-list><ref><mixed-citation>Doe J. A study. 2024.
+        </mixed-citation></ref></ref-list></sec></body></article>"""
+    )
+
+    result = await get_europepmc_full_text("PMC9900011", include_references=True)
+
+    assert result.outline == ["1 Results"]
+    assert "## References" in result.text
+    assert "Doe J. A study. 2024." in result.text
+    assert result.text.index("## 1 Results") < result.text.index("## References")
 
 
 async def test_full_text_empty_body_is_not_found(respx_mock):

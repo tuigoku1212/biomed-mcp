@@ -6,6 +6,25 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-03
+
+### Changed
+
+- `search_europepmc` now defaults to Europe PMC's `lite` result type (`include_abstracts=False`).
+  Against the live API, `lite` searches answered in about a second while abstract-bearing
+  `core` searches often took 30 to 60 s.
+- Europe PMC requests that are slow upstream (`core` search, full text) wait up to 60 s instead
+  of 20 s.
+
+### Fixed
+
+- `get_europepmc_full_text` now explains a 5xx answer as possibly "no open-access full text":
+  Europe PMC returns an HTML 500 page, not 404, for some PMCIDs without full text.
+- References placed in a body section (as Europe PMC sometimes does) are found and appended
+  when `include_references` is set.
+- Live tests skip, rather than fail, when Europe PMC itself is unavailable (502/503, timeouts),
+  and pick an open-access hit that has body sections (some hits are one-paragraph corrections).
+
 ## [0.2.0] - 2026-12-03
 
 ### Added
@@ -64,6 +83,7 @@ All notable changes to this project are documented here. The format follows
   plus an optional live smoke test (`pytest --live -m live`).
 - GitHub Actions CI on Python 3.11, 3.12 and 3.13 (ruff lint, ruff format, pytest).
 
-[Unreleased]: https://github.com/tuigoku1212/biomed-mcp/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/tuigoku1212/biomed-mcp/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/tuigoku1212/biomed-mcp/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/tuigoku1212/biomed-mcp/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/tuigoku1212/biomed-mcp/releases/tag/v0.1.0

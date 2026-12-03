@@ -26,7 +26,10 @@ from biomed_mcp.errors import InvalidInputError, NotFoundError, UpstreamError
 SOURCE = "Europe PMC"
 API_BASE = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 ARTICLE_URL = "https://europepmc.org/article/{source}/{id}"
-TIMEOUT_SECONDS = 20.0
+# Measured against the live API (Dec 2026): `lite` searches answer in about a second, while
+# `core` searches (with abstracts) and fullTextXML often take 30 s or more.
+TIMEOUT_SECONDS = 20.0  # lite search
+SLOW_TIMEOUT_SECONDS = 60.0  # core search and full text
 MAX_AUTHORS = 6
 MAX_ABSTRACT_CHARS = 600  # per search hit
 MAX_LICENSE_CHARS = 300
@@ -169,8 +172,11 @@ async def search_europepmc(
     ] = False,
     include_abstracts: Annotated[
         bool,
-        Field(description="Add a short abstract to each hit; false returns lighter results."),
-    ] = True,
+        Field(
+            description="Add a short abstract to each hit. Slower: Europe PMC's abstract-bearing "
+            "search often takes 30 s or more, the default lighter search about a second."
+        ),
+    ] = False,
     cursor: Annotated[
         str | None,
         Field(
@@ -183,9 +189,10 @@ async def search_europepmc(
     """Search Europe PMC (PubMed/MEDLINE, PubMed Central, preprints and more) for literature.
 
     Each hit has the Europe PMC id and source, PMID/PMCID/DOI, title, first authors, journal,
-    year, an open-access flag, a short abstract and a URL to cite. Set `open_access_only` to find
-    articles whose full text `get_europepmc_full_text` can read (hits with `is_open_access` and a
-    `pmcid`). For more results, call again with `cursor` set to the returned `next_cursor`.
+    year, an open-access flag and a URL to cite, plus a short abstract when `include_abstracts`
+    is set. Set `open_access_only` to find articles whose full text `get_europepmc_full_text`
+    can read (hits with `is_open_access` and a `pmcid`). For more results, call again with
+    `cursor` set to the returned `next_cursor`.
     """
     full_query = f"({query}) AND {OPEN_ACCESS_FILTER}" if open_access_only else query
     cursor_mark = cursor or "*"
@@ -196,7 +203,8 @@ async def search_europepmc(
         "pageSize": max_results,
         "cursorMark": cursor_mark,
     }
-    async with _http.new_client(TIMEOUT_SECONDS) as client:
+    timeout = SLOW_TIMEOUT_SECONDS if include_abstracts else TIMEOUT_SECONDS
+    async with _http.new_client(timeout) as client:
         response = await _http.get(client, f"{API_BASE}/search", source=SOURCE, params=params)
     data = _http.json_body(response, SOURCE)
     result_list = data.get("resultList", {}) if isinstance(data, dict) else None
@@ -266,10 +274,20 @@ async def get_europepmc_full_text(
         "read the abstract with get_pubmed_abstract or search_europepmc."
     )
 
-    async with _http.new_client(TIMEOUT_SECONDS) as client:
-        response = await _http.get(
-            client, f"{API_BASE}/{normalized}/fullTextXML", source=SOURCE, not_found=not_found
-        )
+    async with _http.new_client(SLOW_TIMEOUT_SECONDS) as client:
+        try:
+            response = await _http.get(
+                client, f"{API_BASE}/{normalized}/fullTextXML", source=SOURCE, not_found=not_found
+            )
+        except UpstreamError as exc:
+            # Europe PMC also answers some PMCIDs without open-access full text with a 5xx
+            # (an HTML error page) rather than 404, so say both things.
+            raise UpstreamError(
+                SOURCE,
+                f"{exc.message} Europe PMC also fails this way for some PMCIDs that have no "
+                "open-access full text: check `is_open_access` in search_europepmc results, or "
+                "read the abstract with get_pubmed_abstract.",
+            ) from exc
     article = _parse_article(response.content, not_found)
     if include_tables_and_figures and article.floats:
         floats_section = _Section("Figures and tables", list(article.floats))
@@ -434,9 +452,8 @@ def _parse_article(content: bytes, not_found: str) -> _Article:
     back = root.find("back")
     if back is not None:
         article.content.extend(_back_sections(back))
-        article.references = [
-            ref for ref in map(_reference, back.iterfind(".//ref-list/ref")) if ref
-        ]
+    # Europe PMC sometimes places the reference list in a body <sec>, not in <back>.
+    article.references = [ref for ref in map(_reference, root.iterfind(".//ref-list/ref")) if ref]
     floats_group = root.find("floats-group")
     if floats_group is not None:
         article.floats = [b for b in _blocks(floats_group) if isinstance(b, _Float)]
