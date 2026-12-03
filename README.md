@@ -1,6 +1,6 @@
 # biomed-mcp
 
-**An MCP server that gives LLM agents safe, typed, citable tools over public biomedical data: PubMed, ClinicalTrials.gov, UniProt and openFDA.**
+**An MCP server that gives LLM agents safe, typed, citable tools over public biomedical data: PubMed, Europe PMC, ClinicalTrials.gov, UniProt and openFDA.**
 
 [![CI](https://github.com/tuigoku1212/biomed-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/tuigoku1212/biomed-mcp/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)](https://www.python.org/)
@@ -26,6 +26,8 @@ biomed-mcp exposes a small set of read-only tools over authoritative public sour
 | --- | --- | --- |
 | `search_pubmed(query, max_results, since_year, sort)` | PubMed (NCBI E-utilities) | PMID, title, first authors, journal, date, DOI/PMCID, PubMed URL; total hit count and query translation |
 | `get_pubmed_abstract(pmid)` | PubMed | Abstract (structured sections kept), authors, journal, DOI, MeSH terms, keywords, PubMed + PMC links |
+| `search_europepmc(query, max_results, open_access_only, include_abstracts, cursor)` | Europe PMC REST | Europe PMC id and source (PubMed, PMC, preprints, ...), PMID/PMCID/DOI, title, first authors, journal, year, open-access flag, short abstract, Europe PMC URL; hit count and `next_cursor` for paging |
+| `get_europepmc_full_text(pmcid, sections, max_chars, include_tables_and_figures, include_references)` | Europe PMC (JATS full text) | Open-access article as clean Markdown-style text (title, abstract, numbered sections), section outline, PMID, DOI, journal, year, licence; optional tables, figures and references; cut to a character budget |
 | `search_clinical_trials(condition, intervention, status, max_results, term)` | ClinicalTrials.gov API v2 | NCT ID, title, status, phases, conditions, interventions, sponsor, enrollment, key dates, registry URL |
 | `get_clinical_trial(nct_id)` | ClinicalTrials.gov API v2 | Summary, design, eligibility criteria, primary/secondary outcomes, collaborators, sites and countries (no contact details) |
 | `search_proteins(query, organism, reviewed_only, max_results)` | UniProtKB REST | Accession, entry name, protein and gene names, organism, length, UniProt URL |
@@ -96,8 +98,19 @@ All settings are optional environment variables.
 | `NCBI_EMAIL` | Sent to NCBI with every E-utilities request, as [NCBI asks](https://www.ncbi.nlm.nih.gov/books/NBK25497/). Strongly recommended. |
 | `NCBI_API_KEY` | Raises the NCBI rate limit from 3 to 10 requests/second (free with an NCBI account; see [API keys](https://www.ncbi.nlm.nih.gov/books/NBK25497/)). |
 | `OPENFDA_API_KEY` | Raises openFDA's anonymous daily quota ([get a key](https://open.fda.gov/apis/authentication/)). |
+| `BIOMED_MCP_CACHE_DIR` | Enables the on-disk response cache in this directory (see below). Off when unset. |
+| `BIOMED_MCP_CACHE_TTL` | How long cached responses stay fresh: seconds, or a number with `s`/`m`/`h`/`d` (e.g. `90m`, `7d`). Default `24h`; `0` turns the cache off. |
 
-ClinicalTrials.gov and UniProt need no credentials.
+Europe PMC, ClinicalTrials.gov and UniProt need no credentials.
+
+### Response cache
+
+Agents often repeat the same lookups within a session or across sessions. Point `BIOMED_MCP_CACHE_DIR` at a directory (for example `~/.cache/biomed-mcp`) and every source shares an on-disk cache of successful responses:
+
+- Only plain `200 OK` responses are stored, and only when they were not redirected and have a non-empty, well-formed body. Errors are never cached, and neither are PubMed error messages that arrive with HTTP 200, so a transient failure cannot stick.
+- Entries are keyed by a SHA-256 of the method, URL and sorted query parameters. `api_key` and `email` are left out of the key, so nothing derived from your credentials is written to disk and rotating a key keeps the cache warm.
+- Each entry is one file, written to a temporary name and moved into place atomically. Expired, corrupt or unreadable entries are ignored and refetched; if the directory is not writable the server logs a warning and carries on uncached.
+- Cache hits skip the network and NCBI's rate limiter. Nothing is evicted automatically: delete the directory to clear the cache.
 
 ## Example
 
@@ -116,6 +129,37 @@ ClinicalTrials.gov and UniProt need no credentials.
 >
 > **Agent** answers with a short synthesis in which every statement carries a numbered citation, followed by the sources:
 > `[1] https://pubmed.ncbi.nlm.nih.gov/<PMID>/` · `[2] …` · `[3] https://clinicaltrials.gov/study/<NCT ID>`
+
+**Reading open-access full text with Europe PMC.** A whole article can exceed 100 kB, so the full-text tool returns an outline and a character budget, and the agent then asks only for the sections it needs:
+
+> **Agent** calls `search_europepmc(query="CAR-T IL-6 kinetics", open_access_only=true, max_results=3)`
+> and picks a hit with `is_open_access: true` and a `pmcid`.
+>
+> **Agent** calls `get_europepmc_full_text(pmcid="<PMCID>", max_chars=4000)`
+> and reads the abstract, the start of the body and the `outline`.
+>
+> **Agent** calls `get_europepmc_full_text(pmcid="<PMCID>", sections=["methods", "3.1"], include_tables_and_figures=true)`
+> to read just the methods and one results subsection, tables included, before answering with the Europe PMC URL as the citation.
+
+The result for the synthetic article in the offline test fixtures, called with `sections=["2.2"]` (section 2.2 and its subsection, LaTeX kept for the formula):
+
+```json
+{
+  "source": "Europe PMC",
+  "pmcid": "PMC9900011",
+  "pmid": "90000011",
+  "doi": "10.5555/example.2025.010011",
+  "title": "Serum IL-6 kinetics after CD19-directed CAR T-cell infusion: a synthetic cohort study",
+  "journal": "Journal of Example Immunotherapy",
+  "year": 2025,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "outline": ["1 Introduction", "2 Methods", "2.1 Synthetic cohort", "2.2 Statistical analysis", "2.2.1 Sensitivity analyses", "3 Results", "3.1 Predictors of severe CRS", "4 Discussion", "5 Acknowledgements", "6 Footnotes"],
+  "text": "# Serum IL-6 kinetics after CD19-directed CAR T-cell infusion: a synthetic cohort study\n\n### 2.2 Statistical analysis\n\nSerum IL-6 was modelled as\n\n(1) $$\\log C(t) = \\alpha + \\beta t$$\n\nwhere t is days since infusion.\n\n#### 2.2.1 Sensitivity analyses\n\nExcluding early deaths did not change the estimates.",
+  "truncated": false,
+  "total_chars": 303,
+  "url": "https://europepmc.org/article/PMC/PMC9900011"
+}
+```
 
 **A real tool result**, from `get_protein(accession="P01308", max_sequence_length=24)` (function text shortened here):
 
@@ -147,22 +191,26 @@ ClinicalTrials.gov and UniProt need no credentials.
 flowchart LR
     client["MCP client<br/>Claude Desktop · Claude Code · agents"] -- "JSON-RPC over stdio" --> server["server.py<br/>FastMCP · tool registry · error guard"]
     server --> pubmed["pubmed.py"]
+    server --> europepmc["europepmc.py"]
     server --> trials["clinicaltrials.py"]
     server --> uniprot["uniprot.py"]
     server --> openfda["openfda.py"]
     pubmed -. "≤ 3 req/s (10 with key)" .-> limiter["ratelimit.py"]
-    pubmed & trials & uniprot & openfda --> http["_http.py<br/>timeouts · retries · error mapping"]
-    http --> apis[("NCBI E-utilities · ClinicalTrials.gov v2<br/>UniProt REST · openFDA")]
+    pubmed & europepmc & trials & uniprot & openfda --> http["_http.py<br/>timeouts · retries · error mapping"]
+    http <-. "opt-in" .-> cache[("_cache.py<br/>on-disk response cache")]
+    http --> apis[("NCBI E-utilities · Europe PMC REST<br/>ClinicalTrials.gov v2 · UniProt REST · openFDA")]
 ```
 
 ```text
 src/biomed_mcp/
 ├── server.py           # thin: registers the tool functions with FastMCP, runs stdio
 ├── pubmed.py           # esearch + esummary, efetch (XML) for abstracts
+├── europepmc.py        # /search and /{PMCID}/fullTextXML (JATS → sectioned text)
 ├── clinicaltrials.py   # /api/v2/studies search and single-study lookup
 ├── uniprot.py          # /uniprotkb/search and /uniprotkb/{accession}
 ├── openfda.py          # /drug/label.json lookup and best-label ranking
 ├── _http.py            # shared client factory, retries, HTTP status → error mapping
+├── _cache.py           # opt-in on-disk response cache used by _http.get
 ├── ratelimit.py        # asyncio rate limiter used for NCBI
 ├── _text.py            # whitespace cleanup and truncation helpers
 └── errors.py           # BiomedError → InvalidInputError / NotFoundError / UpstreamError
@@ -175,11 +223,13 @@ Each data source is one self-contained module of plain async functions. A functi
 - **Rate limiting.** NCBI allows 3 requests/second without an API key and 10 with one. A process-wide limiter hands out evenly spaced time slots (no locks, safe under concurrent tool calls), and the rate switches automatically when `NCBI_API_KEY` is set. Every request identifies the client with `tool=biomed-mcp` and, if configured, `email`.
 - **Retries and timeouts.** Each source has its own timeout (15 to 20 s, 5 s to connect). HTTP 429 and 5xx responses are retried at most twice with exponential backoff, honouring `Retry-After`. Everything else fails fast.
 - **Compact output.** Searches return summaries; detail tools return one record. Long text (abstracts, eligibility criteria, label sections, function annotations) is truncated at a word boundary with an explicit `… [truncated, N more characters]` marker, and lists are capped (authors, outcomes, sites). Where the API supports it, only the needed fields are requested (UniProt `fields`, ClinicalTrials.gov `fields`), which also keeps responses small.
-- **Citations.** Every record includes a canonical `url` (PubMed, ClinicalTrials.gov, UniProt, DailyMed); searches add a `search_url` that reproduces the query on the source website, and PubMed records include DOI and a PubMed Central link when free full text exists.
+- **Full text on a budget.** `get_europepmc_full_text` flattens the JATS XML into Markdown-style text with numbered headings (`2.1 Cohort`), drops tables, figures, file links and references unless asked, and cuts the result to `max_chars` (20,000 by default). The `outline` lists every section, so an agent can request just `["methods"]` or `["3.1"]` instead of paging through a whole article.
+- **Citations.** Every record includes a canonical `url` (PubMed, Europe PMC, ClinicalTrials.gov, UniProt, DailyMed); searches add a `search_url` that reproduces the query on the source website, and PubMed records include DOI and a PubMed Central link when free full text exists.
 - **Error handling.** Expected failures raise typed `BiomedError`s whose messages are written for the model: which source failed, why, and what to try next (for example, *"'EGFR' is not a UniProtKB accession … Use search_proteins to look up a protein or gene name"*). MCP clients receive them as `isError: true` tool results. Unexpected exceptions are logged and returned as a clear internal-error message instead of a stack trace.
 - **Input validation.** The same `Annotated` constraints are enforced whether a tool is called through MCP (FastMCP's argument model) or directly from Python (`pydantic.validate_call`), and they are published in the input schema so the model can see them up front. Identifiers are checked against their official formats (PMID, NCT ID, UniProt accession) before any request is made, and drug names are allow-listed so they cannot inject openFDA query syntax.
 - **Safety and privacy.** All tools are read-only. XML is parsed with `defusedxml`. Trial records are returned without investigator or site contact details. Error messages never echo request URLs, and the HTTP client's URL logging is silenced, so API keys sent as query parameters do not end up in transcripts or client logs.
-- **Simplicity over cleverness.** Each tool call uses a short-lived HTTP client: no shared state to manage across event loops, and the cost is negligible at agent call rates. Caching and connection pooling are on the roadmap.
+- **Caching.** The opt-in [response cache](#response-cache) lives in the shared HTTP layer, so every source gets it without source-specific code; sources can only veto storing a response (PubMed does, for error bodies sent with HTTP 200).
+- **Simplicity over cleverness.** Each tool call uses a short-lived HTTP client: no shared state to manage across event loops, and the cost is negligible at agent call rates. Connection pooling is on the roadmap.
 
 ## Development
 
@@ -191,17 +241,18 @@ uv run pytest                 # offline tests (HTTP mocked with respx)
 uv run pytest --live -m live  # optional smoke test against the real APIs
 ```
 
-The test suite runs fully offline. Fixtures in `tests/fixtures/` are trimmed real responses from ClinicalTrials.gov, UniProt and openFDA (contact details removed); the PubMed fixtures reproduce the documented E-utilities formats with synthetic records. CI runs lint, format and tests on Python 3.11, 3.12 and 3.13.
+The test suite runs fully offline. Fixtures in `tests/fixtures/` are trimmed real responses from ClinicalTrials.gov, UniProt and openFDA (contact details removed); the PubMed and Europe PMC fixtures are hand-built after the documented E-utilities, Europe PMC REST and JATS formats, with synthetic records. CI runs lint, format and tests on Python 3.11, 3.12 and 3.13; a weekly [live workflow](.github/workflows/live.yml) checks every source, Europe PMC included, against the real APIs.
 
 ## Roadmap
 
-- [ ] Europe PMC: full-text search and retrieval for open-access articles
+- [x] Europe PMC: full-text search and retrieval for open-access articles
 - [ ] ChEMBL: compounds, bioactivity, mechanisms of action and targets
 - [ ] RCSB PDB: structure search and entry metadata
-- [ ] Response caching (TTL, optional on-disk) and pooled connections
+- [x] Response caching (TTL, optional on-disk)
+- [ ] Pooled connections
 - [ ] Streamable HTTP transport for remote / multi-user deployment
 - [ ] openFDA adverse events (FAERS) and recalls
-- [ ] Pagination for search tools
+- [ ] Pagination for the remaining search tools (Europe PMC has cursors)
 - [ ] Migrate to MCP Python SDK v2 (`MCPServer`)
 - [ ] Publish to PyPI
 
@@ -224,4 +275,4 @@ Please run `uv run ruff check . && uv run ruff format --check . && uv run pytest
 
 biomed-mcp is provided for **research and educational use only**. It is **not a medical device and does not provide medical advice**. Tool outputs are automated, possibly truncated excerpts of third-party databases that may be incomplete, outdated or wrong, and they can be misread by both people and language models. Always verify information against the primary source and consult qualified healthcare professionals for medical decisions.
 
-This project is not affiliated with or endorsed by the U.S. National Library of Medicine, NCBI, ClinicalTrials.gov, the UniProt Consortium or the U.S. Food and Drug Administration. Use of each data source is subject to its own terms; see [NCBI](https://www.ncbi.nlm.nih.gov/home/about/policies/), [ClinicalTrials.gov](https://clinicaltrials.gov/about-site/terms-conditions), [UniProt](https://www.uniprot.org/help/license) and [openFDA](https://open.fda.gov/terms/).
+This project is not affiliated with or endorsed by the U.S. National Library of Medicine, NCBI, Europe PMC, EMBL-EBI, ClinicalTrials.gov, the UniProt Consortium or the U.S. Food and Drug Administration. Use of each data source is subject to its own terms; see [NCBI](https://www.ncbi.nlm.nih.gov/home/about/policies/), [Europe PMC](https://europepmc.org/Copyright), [ClinicalTrials.gov](https://clinicaltrials.gov/about-site/terms-conditions), [UniProt](https://www.uniprot.org/help/license) and [openFDA](https://open.fda.gov/terms/). Full text returned by `get_europepmc_full_text` keeps the article's own licence, reported in its `license` field.
