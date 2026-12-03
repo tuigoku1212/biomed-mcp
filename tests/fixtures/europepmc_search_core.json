@@ -1,0 +1,114 @@
+{
+  "version": "6.9",
+  "hitCount": 57,
+  "nextCursorMark": "AoIIP4AAACg5MDAwMDAxMw==",
+  "request": {
+    "queryString": "CAR-T IL-6 kinetics",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 3,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "90000011",
+        "source": "MED",
+        "pmid": "90000011",
+        "pmcid": "PMC9900011",
+        "fullTextIdList": { "fullTextId": ["PMC9900011"] },
+        "doi": "10.5555/example.2025.010011",
+        "title": "Serum IL-6 kinetics after CD19-directed CAR T-cell infusion: a <i>synthetic</i> cohort study.",
+        "authorString": "Nguyen AT, Okafor BC, Lindqvist E, Moreau P, Tanaka H, Silva RM, Haddad L, Example CAR-T Outcomes Network.",
+        "authorList": {
+          "author": [
+            { "fullName": "Nguyen AT", "firstName": "An Thi", "lastName": "Nguyen", "initials": "AT" },
+            { "fullName": "Okafor BC", "firstName": "Bola C", "lastName": "Okafor", "initials": "BC" },
+            { "fullName": "Lindqvist E", "firstName": "Elin", "lastName": "Lindqvist", "initials": "E" },
+            { "fullName": "Moreau P", "firstName": "Paul", "lastName": "Moreau", "initials": "P" },
+            { "fullName": "Tanaka H", "firstName": "Hana", "lastName": "Tanaka", "initials": "H" },
+            { "fullName": "Silva RM", "firstName": "Rita M", "lastName": "Silva", "initials": "RM" },
+            { "fullName": "Haddad L", "firstName": "Laila", "lastName": "Haddad", "initials": "L" },
+            { "collectiveName": "Example CAR-T Outcomes Network" }
+          ]
+        },
+        "journalInfo": {
+          "volume": "13",
+          "dateOfPublication": "2025 Feb",
+          "monthOfPublication": 2,
+          "yearOfPublication": 2025,
+          "printPublicationDate": "2025-02-01",
+          "journal": {
+            "title": "Journal of example immunotherapy",
+            "medlineAbbreviation": "J Example Immunother",
+            "isoabbreviation": "J Example Immunother",
+            "nlmid": "999999901",
+            "essn": "0000-0000"
+          }
+        },
+        "pubYear": "2025",
+        "pageInfo": "e010011",
+        "abstractText": "<h4>Background</h4>Cytokine release syndrome (CRS) is the most common acute toxicity of CD19-directed chimeric antigen receptor (CAR) T-cell therapy, and interleukin-6 (IL-6) is its best-studied serum marker.<h4>Methods</h4>We simulated 120 adults with relapsed lymphoma and modelled log serum IL-6 against days since infusion, comparing patients with and without grade &#x2265;3 CRS in a <i>synthetic</i> cohort designed for software testing.<h4>Results</h4>CRS of any grade occurred in 71% of simulated patients; peak IL-6 above 1,000 pg/mL preceded severe CRS by a median of 1.5 days.<h4>Conclusions</h4>Early IL-6 monitoring may identify patients who benefit from pre-emptive management.",
+        "pubTypeList": { "pubType": ["Journal Article", "research-article"] },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "citedByCount": 3,
+        "hasReferences": "Y",
+        "license": "cc by",
+        "firstPublicationDate": "2025-02-14"
+      },
+      {
+        "id": "90000012",
+        "source": "MED",
+        "pmid": "90000012",
+        "doi": "10.5555/example.2024.000912",
+        "title": "Tocilizumab timing in a simulated CRS dataset.",
+        "authorString": "Okafor BC, Nguyen AT.",
+        "authorList": {
+          "author": [
+            { "fullName": "Okafor BC", "firstName": "Bola C", "lastName": "Okafor", "initials": "BC" },
+            { "fullName": "Nguyen AT", "firstName": "An Thi", "lastName": "Nguyen", "initials": "AT" }
+          ]
+        },
+        "journalInfo": {
+          "yearOfPublication": 2024,
+          "journal": { "isoabbreviation": "Example Cell Ther" }
+        },
+        "abstractText": "A short, unstructured abstract with &lt;i&gt;escaped&lt;/i&gt; markup.",
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "hasPDF": "N",
+        "citedByCount": 0,
+        "firstPublicationDate": "2024-06-02"
+      },
+      {
+        "id": "PPR900013",
+        "source": "PPR",
+        "doi": "10.5555/preprint.2025.900013",
+        "title": "An open benchmark of IL-6 trajectories after CAR T-cell therapy (preprint).",
+        "authorString": "Tanaka H, Example Consortium.",
+        "authorList": {
+          "author": [
+            { "fullName": "Tanaka H", "firstName": "Hana", "lastName": "Tanaka", "initials": "H" },
+            { "collectiveName": "Example Consortium" }
+          ]
+        },
+        "bookOrReportDetails": { "publisher": "Example Preprint Server", "yearOfPublication": 2025 },
+        "pubYear": "2025",
+        "pubTypeList": { "pubType": ["Preprint"] },
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "hasPDF": "N",
+        "citedByCount": 0,
+        "firstPublicationDate": "2025-05-30"
+      }
+    ]
+  }
+}

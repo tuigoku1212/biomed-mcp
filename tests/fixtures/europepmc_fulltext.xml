@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE article PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD v1.3 20210610//EN" "JATS-archivearticle1-3.dtd">
+<article xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:ali="http://www.niso.org/schemas/ali/1.0/" article-type="research-article" dtd-version="1.3" xml:lang="en">
+  <front>
+    <journal-meta>
+      <journal-id journal-id-type="nlm-ta">J Example Immunother</journal-id>
+      <journal-title-group>
+        <journal-title>Journal of Example Immunotherapy</journal-title>
+      </journal-title-group>
+      <issn pub-type="epub">0000-0000</issn>
+    </journal-meta>
+    <article-meta>
+      <article-id pub-id-type="pmid">90000011</article-id>
+      <article-id pub-id-type="pmcid">PMC9900011</article-id>
+      <article-id pub-id-type="doi">10.5555/example.2025.010011</article-id>
+      <title-group>
+        <article-title>Serum IL-6 kinetics after CD19-directed CAR T-cell infusion: a <italic>synthetic</italic> cohort study</article-title>
+      </title-group>
+      <contrib-group>
+        <contrib contrib-type="author"><name><surname>Nguyen</surname><given-names>An Thi</given-names></name></contrib>
+        <contrib contrib-type="author"><name><surname>Okafor</surname><given-names>Bola C</given-names></name></contrib>
+      </contrib-group>
+      <pub-date pub-type="epub"><day>14</day><month>02</month><year>2025</year></pub-date>
+      <volume>13</volume>
+      <elocation-id>e010011</elocation-id>
+      <permissions>
+        <copyright-statement>Synthetic test fixture; not a real publication.</copyright-statement>
+        <license license-type="open-access" xlink:href="https://creativecommons.org/licenses/by/4.0/">
+          <ali:license_ref>https://creativecommons.org/licenses/by/4.0/</ali:license_ref>
+          <license-p>This is an open-access article distributed under the terms of the CC BY 4.0 licence.</license-p>
+        </license>
+      </permissions>
+      <abstract>
+        <sec><title>Background</title><p>Cytokine release syndrome (CRS) is the most common acute toxicity of CAR T-cell therapy.</p></sec>
+        <sec><title>Methods</title><p>We simulated 120 adults and modelled serum IL-6 against time.</p></sec>
+        <sec><title>Results</title><p>Peak IL-6 preceded grade &#x2265;3 CRS by a median of 1.5 days.</p></sec>
+        <sec><title>Conclusions</title><p>Early IL-6 monitoring is feasible.</p></sec>
+      </abstract>
+      <abstract abstract-type="summary"><title>Author summary</title><p>A plain-language summary that is not the main abstract.</p></abstract>
+    </article-meta>
+  </front>
+  <body>
+    <sec id="s1">
+      <title>Introduction</title>
+      <p>Cytokine release syndrome follows CAR T-cell infusion in most patients [<xref ref-type="bibr" rid="R1">1</xref>,<xref ref-type="bibr" rid="R2">2</xref>]. Interleukin-6 (IL-6) is its best-studied marker.</p>
+      <p>Here we describe IL-6 kinetics in a <bold>synthetic</bold> cohort built for software testing.</p>
+    </sec>
+    <sec id="s2">
+      <title>Methods</title>
+      <sec id="s2-1"><title>Synthetic cohort</title><p>We simulated 120 adults who met two criteria:<list list-type="bullet"><list-item><p>age 18 years or older;</p></list-item><list-item><p>one prior line of therapy.</p></list-item></list></p></sec>
+      <sec id="s2-2">
+        <title>Statistical analysis</title>
+        <p>Serum IL-6 was modelled as</p>
+        <disp-formula id="E1"><label>(1)</label><alternatives><tex-math id="M1"><![CDATA[\documentclass[12pt]{minimal}\usepackage{amsmath}\begin{document}$$\log C(t) = \alpha + \beta t$$\end{document}]]></tex-math><mml:math id="M2"><mml:mi>log</mml:mi><mml:mi>C</mml:mi></mml:math></alternatives></disp-formula>
+        <p>where <inline-formula><mml:math><mml:mi>t</mml:mi></mml:math></inline-formula> is days since infusion.</p>
+        <sec><title>Sensitivity analyses</title><p>Excluding early deaths did not change the estimates.</p></sec>
+      </sec>
+    </sec>
+    <sec id="s3">
+      <title>Results</title>
+      <p>CRS of any grade occurred in 71% of simulated patients (<xref ref-type="table" rid="T1">Table 1</xref>).<table-wrap id="T1" position="float"><label>Table 1</label><caption><title>Baseline characteristics.</title></caption><table><thead><tr><th>Characteristic</th><th>Value</th></tr></thead><tbody><tr><td>Median age, years</td><td>61</td></tr><tr><td>Grade &#x2265;3 CRS, n (%)</td><td>14 (12)</td></tr></tbody></table><table-wrap-foot><fn><p>Synthetic values.</p></fn></table-wrap-foot></table-wrap></p>
+      <fig id="F1"><label>Figure 1</label><caption><title>IL-6 over time.</title><p>Median serum IL-6 by CRS grade.</p></caption><graphic xlink:href="fig1.jpg"/></fig>
+      <sec>
+        <p>An untitled subsection whose paragraphs belong to Results.</p>
+      </sec>
+      <sec><title>Predictors of severe CRS</title><p>Peak IL-6 above 1,000 pg/mL was the strongest predictor.</p></sec>
+    </sec>
+    <sec id="s4" sec-type="discussion">
+      <title>Discussion</title>
+      <p>IL-6 rose before clinical CRS in this synthetic cohort.</p>
+      <boxed-text><caption><title>Box 1. Key points</title></caption><p>Early IL-6 monitoring is feasible.</p></boxed-text>
+    </sec>
+    <sec sec-type="supplementary-material"><title>Supplementary material</title><supplementary-material id="S1"><label>Data S1</label><media xlink:href="data.xlsx"/></supplementary-material></sec>
+  </body>
+  <back>
+    <ack><p>We thank the synthetic data team.</p></ack>
+    <fn-group><fn fn-type="COI-statement"><p>The authors declare no competing interests.</p></fn></fn-group>
+    <ref-list>
+      <title>References</title>
+      <ref id="R1"><label>1</label><mixed-citation publication-type="journal"><person-group person-group-type="author"><name><surname>Example</surname> <given-names>A</given-names></name></person-group>. <article-title>A synthetic reference on CRS grading</article-title>. <source>J Example Immunother</source>. <year>2020</year>;<volume>8</volume>:<fpage>1</fpage>&#x2013;<lpage>9</lpage>.</mixed-citation></ref>
+      <ref id="R2"><label>2</label><element-citation publication-type="journal"><person-group person-group-type="author"><name><surname>Sample</surname><given-names>B</given-names></name></person-group><article-title>IL-6 as a biomarker in a test dataset</article-title><source>Example Cell Ther</source><year>2022</year><volume>3</volume><fpage>10</fpage></element-citation></ref>
+    </ref-list>
+  </back>
+  <floats-group>
+    <fig id="F2"><label>Figure 2</label><caption><p>Study flow diagram.</p></caption></fig>
+  </floats-group>
+</article>

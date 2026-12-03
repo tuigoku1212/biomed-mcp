@@ -7,11 +7,13 @@ from mcp.shared.memory import create_connected_server_and_client_session
 
 from biomed_mcp import __version__
 from biomed_mcp.server import create_server, guarded, mcp
-from tests.conftest import load_json
+from tests.conftest import load_bytes, load_json
 
 EXPECTED_TOOLS = {
     "search_pubmed",
     "get_pubmed_abstract",
+    "search_europepmc",
+    "get_europepmc_full_text",
     "search_clinical_trials",
     "get_clinical_trial",
     "search_proteins",
@@ -48,6 +50,14 @@ async def test_input_schemas_expose_validation_constraints():
     status_schema = tools["search_clinical_trials"].inputSchema["properties"]["status"]
     assert "RECRUITING" in status_schema["anyOf"][0]["enum"]
 
+    full_text_props = tools["get_europepmc_full_text"].inputSchema["properties"]
+    assert full_text_props["sections"]["anyOf"][0]["type"] == "array"
+    assert full_text_props["sections"]["anyOf"][0]["maxItems"] == 20
+    assert (full_text_props["max_chars"]["minimum"], full_text_props["max_chars"]["maximum"]) == (
+        1000,
+        100000,
+    )
+
 
 async def test_tool_call_returns_structured_content(respx_mock):
     respx_mock.get("https://rest.uniprot.org/uniprotkb/P01308").respond(
@@ -63,6 +73,21 @@ async def test_tool_call_returns_structured_content(respx_mock):
     assert result.structuredContent["gene"] == "INS"
     assert result.structuredContent["sequence_truncated"] is True
     assert result.structuredContent["url"] == "https://www.uniprot.org/uniprotkb/P01308/entry"
+
+
+async def test_full_text_tool_accepts_a_single_section_name(respx_mock):
+    respx_mock.get(
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9900011/fullTextXML"
+    ).respond(content=load_bytes("europepmc_fulltext.xml"))
+
+    async with create_connected_server_and_client_session(mcp) as client:
+        result = await client.call_tool(
+            "get_europepmc_full_text", {"pmcid": "PMC9900011", "sections": "discussion"}
+        )
+
+    assert result.isError is False
+    assert "## 4 Discussion" in result.structuredContent["text"]
+    assert "## 1 Introduction" not in result.structuredContent["text"]
 
 
 async def test_domain_errors_are_returned_to_the_model():

@@ -1,0 +1,58 @@
+{
+  "version": "6.9",
+  "hitCount": 5,
+  "nextCursorMark": "AoIIP4AAACg5MDAwMDAxMw==",
+  "request": {
+    "queryString": "(CAR-T IL-6 kinetics) AND OPEN_ACCESS:y AND HAS_FT:y",
+    "resultType": "lite",
+    "cursorMark": "AoIIP4AAACg5MDAwMDAxMw==",
+    "pageSize": 3,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "PMC9900014",
+        "source": "PMC",
+        "pmcid": "PMC9900014",
+        "fullTextIdList": { "fullTextId": ["PMC9900014"] },
+        "doi": "10.5555/example.2025.010014",
+        "title": "Open-access follow-up of a synthetic CAR-T cohort.",
+        "authorString": "Silva RM, Haddad L, Moreau P.",
+        "journalTitle": "Journal of example immunotherapy",
+        "journalVolume": "13",
+        "pubYear": "2025",
+        "journalIssn": "0000-0000",
+        "pubType": "research-article; journal article",
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "firstPublicationDate": "2025-09-01"
+      },
+      {
+        "id": "90000015",
+        "source": "MED",
+        "pmid": "90000015",
+        "pmcid": "PMC9900015",
+        "doi": "10.5555/example.2023.000315",
+        "title": "IL-6 kinetics in a teaching dataset.",
+        "authorString": "Lindqvist E.",
+        "journalTitle": "Example Cell Ther",
+        "pubYear": "2023",
+        "pubType": "journal article",
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "hasPDF": "Y",
+        "citedByCount": 1,
+        "firstPublicationDate": "2023-03-10"
+      }
+    ]
+  }
+}

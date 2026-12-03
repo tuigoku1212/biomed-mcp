@@ -14,7 +14,7 @@ from mcp.server.fastmcp import FastMCP
 from mcp.server.fastmcp.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
-from biomed_mcp import __version__, clinicaltrials, openfda, pubmed, uniprot
+from biomed_mcp import __version__, clinicaltrials, europepmc, openfda, pubmed, uniprot
 from biomed_mcp.errors import BiomedError
 
 logger = logging.getLogger(__name__)
@@ -25,18 +25,22 @@ for _noisy in ("httpx", "httpcore"):
     logging.getLogger(_noisy).setLevel(logging.WARNING)
 
 INSTRUCTIONS = """\
-Read-only tools over public biomedical sources: PubMed (literature), ClinicalTrials.gov \
-(registered studies), UniProt (proteins) and openFDA (US drug labels).
+Read-only tools over public biomedical sources: PubMed and Europe PMC (literature, including \
+open-access full text and preprints), ClinicalTrials.gov (registered studies), UniProt (proteins) \
+and openFDA (US drug labels).
 - Prefer these tools over memory for biomedical facts, and cite the `url` of every record used.
-- Search tools return compact summaries; fetch a single record (abstract, trial, protein, label) \
-before relying on its details.
-- Long text is truncated and marked '[truncated ...]'; follow the URL for the full record.
+- Search tools return compact summaries; fetch a single record (abstract, full text, trial, \
+protein, label) before relying on its details.
+- Long text is truncated and marked '[truncated ...]'; follow the URL for the full record. For \
+full text, use the returned `outline` and request only the `sections` you need.
 - Errors come back as plain-language messages; fix the arguments or retry as they suggest.
 - Outputs are research aids, not medical advice."""
 
 TOOLS: list[tuple[Callable[..., Awaitable[Any]], str]] = [
     (pubmed.search_pubmed, "Search PubMed"),
     (pubmed.get_pubmed_abstract, "Get PubMed abstract"),
+    (europepmc.search_europepmc, "Search Europe PMC"),
+    (europepmc.get_europepmc_full_text, "Get Europe PMC full text"),
     (clinicaltrials.search_clinical_trials, "Search ClinicalTrials.gov"),
     (clinicaltrials.get_clinical_trial, "Get clinical trial"),
     (uniprot.search_proteins, "Search UniProt proteins"),

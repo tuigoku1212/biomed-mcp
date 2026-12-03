@@ -2,8 +2,9 @@
 
 All HTTP is mocked with respx, so the suite runs fully offline. Fixtures in ``tests/fixtures/``
 are trimmed real responses from ClinicalTrials.gov, UniProt and openFDA (personal contact
-details removed). The PubMed fixtures follow the documented E-utilities formats but contain
-synthetic records (PMIDs 9000000x, DOI test prefix 10.5555) rather than real articles.
+details removed). The PubMed and Europe PMC fixtures are hand-built after the documented
+E-utilities, Europe PMC REST and JATS formats and contain synthetic records (PMIDs 9000000x and
+9000001x, PMCIDs PMC99000xx, DOI test prefix 10.5555) rather than real articles.
 """
 
 import json
