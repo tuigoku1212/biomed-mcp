@@ -1,7 +1,9 @@
 name: Live API smoke test
 
-# Calls the real PubMed, ClinicalTrials.gov, UniProt and openFDA APIs to catch upstream
-# schema changes that the offline fixtures cannot. Weekly + on demand; not on every push.
+# Calls the real PubMed, Europe PMC, ClinicalTrials.gov, UniProt and openFDA APIs to catch
+# upstream schema changes that the offline fixtures cannot (the Europe PMC fixtures are
+# hand-built, so these runs are their only check against the real API). Weekly + on demand;
+# not on every push.
 on:
   schedule:
     - cron: "23 2 * * 1"   # Monday 02:23 UTC
