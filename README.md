@@ -220,8 +220,11 @@ Each data source is one self-contained module of plain async functions. A functi
 
 ## Design notes
 
+The reasoning behind these choices, and what the real APIs taught me, is in the write-up
+[*Tools an agent can trust: notes from building an MCP server for biomedical data*](docs/building-an-mcp-server-for-biomedical-data.md).
+
 - **Rate limiting.** NCBI allows 3 requests/second without an API key and 10 with one. A process-wide limiter hands out evenly spaced time slots (no locks, safe under concurrent tool calls), and the rate switches automatically when `NCBI_API_KEY` is set. Every request identifies the client with `tool=biomed-mcp` and, if configured, `email`.
-- **Retries and timeouts.** Each source has its own timeout (15 to 20 s, 5 s to connect). HTTP 429 and 5xx responses are retried at most twice with exponential backoff, honouring `Retry-After`. Everything else fails fast.
+- **Retries and timeouts.** Each source has its own timeout (15 to 20 s; 60 s for Europe PMC abstracts and full text, which can be slow; 5 s to connect). HTTP 429 and 5xx responses are retried at most twice with exponential backoff, honouring `Retry-After`. Everything else fails fast.
 - **Compact output.** Searches return summaries; detail tools return one record. Long text (abstracts, eligibility criteria, label sections, function annotations) is truncated at a word boundary with an explicit `… [truncated, N more characters]` marker, and lists are capped (authors, outcomes, sites). Where the API supports it, only the needed fields are requested (UniProt `fields`, ClinicalTrials.gov `fields`), which also keeps responses small.
 - **Full text on a budget.** `get_europepmc_full_text` flattens the JATS XML into Markdown-style text with numbered headings (`2.1 Cohort`), drops tables, figures, file links and references unless asked, and cuts the result to `max_chars` (20,000 by default). The `outline` lists every section, so an agent can request just `["methods"]` or `["3.1"]` instead of paging through a whole article.
 - **Citations.** Every record includes a canonical `url` (PubMed, Europe PMC, ClinicalTrials.gov, UniProt, DailyMed); searches add a `search_url` that reproduces the query on the source website, and PubMed records include DOI and a PubMed Central link when free full text exists.

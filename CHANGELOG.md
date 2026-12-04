@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- A write-up of the design choices and what the live APIs taught us:
+  [`docs/building-an-mcp-server-for-biomedical-data.md`](docs/building-an-mcp-server-for-biomedical-data.md).
+
+### Fixed
+
+- README: the timeout note now mentions the 60 s Europe PMC timeout for abstracts and full text.
+
 ## [0.2.1] - 2026-12-03
 
 ### Changed
