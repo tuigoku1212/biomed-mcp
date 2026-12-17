@@ -1,0 +1,62 @@
+<?xml version="1.0" ?>
+<!DOCTYPE PubmedArticleSet PUBLIC "-//NLM//DTD PubMedArticle, 1st January 2025//EN" "https://dtd.nlm.nih.gov/ncbi/pubmed/out/pubmed_250101.dtd">
+<PubmedArticleSet>
+<PubmedArticle>
+  <MedlineCitation Status="PubMed-not-MEDLINE" Owner="NLM">
+    <PMID Version="1">90000011</PMID>
+    <Article PubModel="Electronic">
+      <Journal>
+        <ISSN IssnType="Electronic">0000-0000</ISSN>
+        <JournalIssue CitedMedium="Internet">
+          <Volume>13</Volume>
+          <PubDate>
+            <Year>2025</Year>
+            <Month>Feb</Month>
+            <Day>14</Day>
+          </PubDate>
+        </JournalIssue>
+        <Title>Journal of example immunotherapy</Title>
+        <ISOAbbreviation>J Example Immunother</ISOAbbreviation>
+      </Journal>
+      <ArticleTitle>Serum IL-6 kinetics after CD19-directed CAR T-cell infusion: a <i>synthetic</i> cohort study.</ArticleTitle>
+      <ELocationID EIdType="doi" ValidYN="Y">10.5555/example.2025.010011</ELocationID>
+      <Abstract>
+        <AbstractText Label="BACKGROUND" NlmCategory="BACKGROUND">Cytokine release syndrome (CRS) is the most common acute toxicity of CAR T-cell therapy.</AbstractText>
+        <AbstractText Label="METHODS" NlmCategory="METHODS">We simulated 120 adults and modelled serum IL-6 against time.</AbstractText>
+        <AbstractText Label="RESULTS" NlmCategory="RESULTS">Peak IL-6 preceded grade &#x2265;3 CRS by a median of 1.5 days.</AbstractText>
+        <AbstractText Label="CONCLUSIONS" NlmCategory="CONCLUSIONS">Early IL-6 monitoring is feasible.</AbstractText>
+        <CopyrightInformation>Synthetic test fixture; not a real publication.</CopyrightInformation>
+      </Abstract>
+      <AuthorList CompleteYN="Y">
+        <Author ValidYN="Y">
+          <LastName>Nguyen</LastName>
+          <ForeName>An Thi</ForeName>
+          <Initials>AT</Initials>
+        </Author>
+        <Author ValidYN="Y">
+          <LastName>Okafor</LastName>
+          <ForeName>Bola C</ForeName>
+          <Initials>BC</Initials>
+        </Author>
+      </AuthorList>
+      <Language>eng</Language>
+      <PublicationTypeList>
+        <PublicationType UI="D016428">Journal Article</PublicationType>
+      </PublicationTypeList>
+    </Article>
+    <MedlineJournalInfo>
+      <Country>England</Country>
+      <MedlineTA>J Example Immunother</MedlineTA>
+      <NlmUniqueID>999999901</NlmUniqueID>
+    </MedlineJournalInfo>
+  </MedlineCitation>
+  <PubmedData>
+    <PublicationStatus>epublish</PublicationStatus>
+    <ArticleIdList>
+      <ArticleId IdType="pubmed">90000011</ArticleId>
+      <ArticleId IdType="pmc">PMC9900011</ArticleId>
+      <ArticleId IdType="doi">10.5555/example.2025.010011</ArticleId>
+    </ArticleIdList>
+  </PubmedData>
+</PubmedArticle>
+</PubmedArticleSet>

@@ -14,6 +14,7 @@ EXPECTED_TOOLS = {
     "get_pubmed_abstract",
     "search_europepmc",
     "get_europepmc_full_text",
+    "verify_quote",
     "search_clinical_trials",
     "get_clinical_trial",
     "search_proteins",
@@ -57,6 +58,12 @@ async def test_input_schemas_expose_validation_constraints():
         1000,
         100000,
     )
+
+    quote_schema = tools["verify_quote"].inputSchema
+    assert quote_schema["required"] == ["pmid", "quote"]
+    quote_props = quote_schema["properties"]
+    assert (quote_props["quote"]["minLength"], quote_props["quote"]["maxLength"]) == (10, 1000)
+    assert quote_props["include_full_text"]["default"] is True
 
 
 async def test_tool_call_returns_structured_content(respx_mock):

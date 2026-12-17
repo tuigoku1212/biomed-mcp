@@ -14,7 +14,7 @@ from mcp.server.fastmcp import FastMCP
 from mcp.server.fastmcp.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
-from biomed_mcp import __version__, clinicaltrials, europepmc, openfda, pubmed, uniprot
+from biomed_mcp import __version__, clinicaltrials, europepmc, openfda, pubmed, quotes, uniprot
 from biomed_mcp.errors import BiomedError
 
 logger = logging.getLogger(__name__)
@@ -31,6 +31,8 @@ and openFDA (US drug labels).
 - Prefer these tools over memory for biomedical facts, and cite the `url` of every record used.
 - Search tools return compact summaries; fetch a single record (abstract, full text, trial, \
 protein, label) before relying on its details.
+- Before quoting a paper, check the passage with `verify_quote`, and quote the source's own \
+wording when it differs.
 - Long text is truncated and marked '[truncated ...]'; follow the URL for the full record. For \
 full text, use the returned `outline` and request only the `sections` you need.
 - Errors come back as plain-language messages; fix the arguments or retry as they suggest.
@@ -41,6 +43,7 @@ TOOLS: list[tuple[Callable[..., Awaitable[Any]], str]] = [
     (pubmed.get_pubmed_abstract, "Get PubMed abstract"),
     (europepmc.search_europepmc, "Search Europe PMC"),
     (europepmc.get_europepmc_full_text, "Get Europe PMC full text"),
+    (quotes.verify_quote, "Verify a quote against its paper"),
     (clinicaltrials.search_clinical_trials, "Search ClinicalTrials.gov"),
     (clinicaltrials.get_clinical_trial, "Get clinical trial"),
     (uniprot.search_proteins, "Search UniProt proteins"),

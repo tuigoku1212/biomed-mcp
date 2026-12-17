@@ -260,35 +260,8 @@ async def get_europepmc_full_text(
     with `sections` (titles or outline numbers) to read the rest. Only open-access articles have
     full text; find them with `search_europepmc` and `open_access_only=true`.
     """
-    match = _PMCID.match(pmcid)
-    if not match:
-        raise InvalidInputError(
-            SOURCE,
-            f"'{pmcid}' is not a PMCID. Expected 'PMC' followed by digits, e.g. 'PMC9900011'; "
-            "search_europepmc returns the pmcid of each hit.",
-        )
-    normalized = f"PMC{match.group(1)}"
-    not_found = (
-        f"Europe PMC has no open-access full text for {normalized}. Full text is only available "
-        "for open-access articles (see `is_open_access` in search_europepmc results); otherwise "
-        "read the abstract with get_pubmed_abstract or search_europepmc."
-    )
-
-    async with _http.new_client(SLOW_TIMEOUT_SECONDS) as client:
-        try:
-            response = await _http.get(
-                client, f"{API_BASE}/{normalized}/fullTextXML", source=SOURCE, not_found=not_found
-            )
-        except UpstreamError as exc:
-            # Europe PMC also answers some PMCIDs without open-access full text with a 5xx
-            # (an HTML error page) rather than 404, so say both things.
-            raise UpstreamError(
-                SOURCE,
-                f"{exc.message} Europe PMC also fails this way for some PMCIDs that have no "
-                "open-access full text: check `is_open_access` in search_europepmc results, or "
-                "read the abstract with get_pubmed_abstract.",
-            ) from exc
-    article = _parse_article(response.content, not_found)
+    normalized = normalize_pmcid(pmcid)
+    article = await _fetch_article(normalized)
     if include_tables_and_figures and article.floats:
         floats_section = _Section("Figures and tables", list(article.floats))
         article.content = _number([*article.content, floats_section])
@@ -319,6 +292,97 @@ async def get_europepmc_full_text(
         total_chars=len(text),
         url=ARTICLE_URL.format(source="PMC", id=normalized),
     )
+
+
+# --- Full text for other modules ---------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Passage:
+    """One paragraph, list, table or caption of an article, with the section it belongs to."""
+
+    # 'Abstract', a numbered heading such as '2.1 Cohort', 'Figures and tables', or '' for body
+    # text outside any section.
+    location: str
+    text: str
+
+
+@dataclass(frozen=True)
+class ArticlePassages:
+    """Result of :func:`get_full_text_passages`."""
+
+    pmcid: str
+    pmid: str | None
+    title: str
+    url: str
+    passages: list[Passage]
+
+
+def normalize_pmcid(pmcid: str) -> str:
+    """Return ``pmcid`` as 'PMC' + digits, or raise :class:`InvalidInputError`."""
+    match = _PMCID.match(pmcid.strip())
+    if not match:
+        raise InvalidInputError(
+            SOURCE,
+            f"'{pmcid}' is not a PMCID. Expected 'PMC' followed by digits, e.g. 'PMC9900011'; "
+            "search_europepmc returns the pmcid of each hit.",
+        )
+    return f"PMC{match.group(1)}"
+
+
+async def get_full_text_passages(pmcid: str) -> ArticlePassages:
+    """The whole open-access text of an article as passages labelled with their section.
+
+    Not an MCP tool: :mod:`biomed_mcp.quotes` uses it to search an article without the
+    character budget, Markdown rendering or section filter of :func:`get_europepmc_full_text`.
+    Abstract, body, back matter, figure captions and tables are included; references are not.
+    Raises the same errors as :func:`get_europepmc_full_text`.
+    """
+    normalized = normalize_pmcid(pmcid)
+    article = await _fetch_article(normalized)
+    abstract = (article.abstract or "").split("\n\n")
+    passages = [Passage("Abstract", part) for part in abstract if part]
+    passages.extend(_passages(article.content, ""))
+    passages.extend(Passage("Figures and tables", item.text) for item in article.floats)
+    return ArticlePassages(
+        pmcid=normalized,
+        pmid=article.pmid,
+        title=article.title,
+        url=ARTICLE_URL.format(source="PMC", id=normalized),
+        passages=passages,
+    )
+
+
+def _passages(items: list[Any], location: str) -> Iterator[Passage]:
+    for item in items:
+        if isinstance(item, _Section):
+            yield from _passages(item.content, item.heading)
+        else:
+            yield Passage(location, item.text if isinstance(item, _Float) else item)
+
+
+async def _fetch_article(normalized: str) -> "_Article":
+    """Fetch and parse the JATS full text of ``normalized`` (an already validated PMCID)."""
+    not_found = (
+        f"Europe PMC has no open-access full text for {normalized}. Full text is only available "
+        "for open-access articles (see `is_open_access` in search_europepmc results); otherwise "
+        "read the abstract with get_pubmed_abstract or search_europepmc."
+    )
+    async with _http.new_client(SLOW_TIMEOUT_SECONDS) as client:
+        try:
+            response = await _http.get(
+                client, f"{API_BASE}/{normalized}/fullTextXML", source=SOURCE, not_found=not_found
+            )
+        except UpstreamError as exc:
+            # Europe PMC also answers some PMCIDs without open-access full text with a 5xx
+            # (an HTML error page) rather than 404, so say both things.
+            raise UpstreamError(
+                SOURCE,
+                f"{exc.message} Europe PMC also fails this way for some PMCIDs that have no "
+                "open-access full text: check `is_open_access` in search_europepmc results, or "
+                "read the abstract with get_pubmed_abstract.",
+            ) from exc
+    return _parse_article(response.content, not_found)
 
 
 # --- Search parsing ----------------------------------------------------------------------------

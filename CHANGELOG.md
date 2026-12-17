@@ -6,10 +6,29 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-17
+
 ### Added
 
+- `verify_quote` (`quotes.py`): checks a passage an agent attributes to a paper against the paper
+  itself, first the PubMed title and abstract, then (unless those already match exactly) the
+  open-access full text from Europe PMC. Returns a verdict (`verbatim`; `approximate`, meaning a
+  `difflib.SequenceMatcher` ratio of at least 0.9 after normalising case, whitespace,
+  punctuation and Unicode dashes and quotes; or `not_found`), the closest source sentence with
+  its location (title, abstract section or full-text section), the texts that were searched,
+  `numbers_not_in_source` (figures in the quote that the matched passage lacks, because a
+  ratio barely moves when 71% becomes 17%), a plain-language note and the PubMed citation fields. When the full text could not be read,
+  a miss is reported as a miss in the title and abstract, not as something the paper lacks.
+  A PMCID that belongs to a different paper is rejected.
 - A write-up of the design choices and what the live APIs taught us:
   [`docs/building-an-mcp-server-for-biomedical-data.md`](docs/building-an-mcp-server-for-biomedical-data.md).
+- Live smoke test for `verify_quote` (words copied from a real PubMed abstract come back verbatim).
+
+### Changed
+
+- Server instructions suggest checking a passage with `verify_quote` before quoting it.
+- `europepmc.py` exposes `normalize_pmcid` and `get_full_text_passages` (the whole open-access
+  text as section-labelled passages) for reuse; `get_europepmc_full_text` behaves as before.
 
 ### Fixed
 
@@ -92,7 +111,8 @@ All notable changes to this project are documented here. The format follows
   plus an optional live smoke test (`pytest --live -m live`).
 - GitHub Actions CI on Python 3.11, 3.12 and 3.13 (ruff lint, ruff format, pytest).
 
-[Unreleased]: https://github.com/tuigoku1212/biomed-mcp/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/tuigoku1212/biomed-mcp/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/tuigoku1212/biomed-mcp/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/tuigoku1212/biomed-mcp/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/tuigoku1212/biomed-mcp/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/tuigoku1212/biomed-mcp/releases/tag/v0.1.0

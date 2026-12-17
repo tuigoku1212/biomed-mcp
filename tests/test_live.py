@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 
-from biomed_mcp import clinicaltrials, europepmc, openfda, pubmed, uniprot
+from biomed_mcp import clinicaltrials, europepmc, openfda, pubmed, quotes, uniprot
 from biomed_mcp.errors import NotFoundError, UpstreamError
 
 CALLS: dict[str, Callable[[], Awaitable[Any]]] = {
@@ -96,3 +96,22 @@ async def test_live_europepmc_missing_full_text_is_explained() -> None:
     with pytest.raises((NotFoundError, UpstreamError)) as info:
         await europepmc.get_europepmc_full_text("PMC999999999")
     assert "is_open_access" in str(info.value)
+
+
+@pytest.mark.live
+async def test_live_verify_quote_finds_words_copied_from_a_real_abstract() -> None:
+    hits = await pubmed.search_pubmed("CRISPR base editing", max_results=5)
+    for hit in hits.results:
+        record = await pubmed.get_pubmed_abstract(hit.pmid)
+        words = (record.abstract or "").split("\n\n")[0].split()
+        if len(words) >= 20:
+            break
+    else:
+        pytest.skip("none of the first hits has an abstract")
+    quote = " ".join(words[8:20])  # clear of a leading "BACKGROUND:"-style label
+
+    result = await quotes.verify_quote(record.pmid, quote, include_full_text=False)
+
+    assert result.verdict == "verbatim", result.note
+    assert result.best_match.location.startswith("abstract")
+    assert result.url == record.url

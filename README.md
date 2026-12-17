@@ -18,6 +18,7 @@ biomed-mcp exposes a small set of read-only tools over authoritative public sour
 - **search and read** the primary record instead of guessing;
 - get **compact, structured** results (typed JSON with an output schema) that fit in a context window;
 - **cite** every claim, because every record carries a canonical URL;
+- **check a quote** before using it, because `verify_quote` looks for the passage in the paper's own abstract and full text;
 - **recover from mistakes**, because bad input and upstream failures come back as plain-language tool errors rather than crashes.
 
 ## Tools
@@ -28,6 +29,7 @@ biomed-mcp exposes a small set of read-only tools over authoritative public sour
 | `get_pubmed_abstract(pmid)` | PubMed | Abstract (structured sections kept), authors, journal, DOI, MeSH terms, keywords, PubMed + PMC links |
 | `search_europepmc(query, max_results, open_access_only, include_abstracts, cursor)` | Europe PMC REST | Europe PMC id and source (PubMed, PMC, preprints, ...), PMID/PMCID/DOI, title, first authors, journal, year, open-access flag, Europe PMC URL, and a short abstract with `include_abstracts` (slower); hit count and `next_cursor` for paging |
 | `get_europepmc_full_text(pmcid, sections, max_chars, include_tables_and_figures, include_references)` | Europe PMC (JATS full text) | Open-access article as clean Markdown-style text (title, abstract, numbered sections), section outline, PMID, DOI, journal, year, licence; optional tables, figures and references; cut to a character budget |
+| `verify_quote(pmid, quote, pmcid, include_full_text)` | PubMed, then Europe PMC full text | Whether a quoted passage is in the paper verbatim, approximately (at least 90% similar after normalising case, punctuation and typography) or not at all; numbers in the quote that the source lacks; the closest source sentence and where it is (title, abstract or full-text section); which texts were searched; title, authors, journal, date, DOI and the PubMed URL to cite |
 | `search_clinical_trials(condition, intervention, status, max_results, term)` | ClinicalTrials.gov API v2 | NCT ID, title, status, phases, conditions, interventions, sponsor, enrollment, key dates, registry URL |
 | `get_clinical_trial(nct_id)` | ClinicalTrials.gov API v2 | Summary, design, eligibility criteria, primary/secondary outcomes, collaborators, sites and countries (no contact details) |
 | `search_proteins(query, organism, reviewed_only, max_results)` | UniProtKB REST | Accession, entry name, protein and gene names, organism, length, UniProt URL |
@@ -161,6 +163,36 @@ The result for the synthetic article in the offline test fixtures, called with `
 }
 ```
 
+**Checking a quote before citing it.** Agents misquote: a number drifts, a qualifier goes missing, a sentence comes from the wrong paper. `verify_quote` looks the passage up in the paper and hands back the source's own sentence. Against the synthetic PubMed fixture, with a deliberately wrong number:
+
+> **Agent** calls `verify_quote(pmid="90000001", quote="CRS of any grade occurred in 17% of patients")`
+
+```json
+{
+  "source": "PubMed",
+  "pmid": "90000001",
+  "pmcid": "PMC9900001",
+  "quote": "CRS of any grade occurred in 17% of patients",
+  "verdict": "approximate",
+  "similarity": 0.977,
+  "best_match": {
+    "text": "CRS of any grade occurred in 71% of patients; grade ≥3 events were associated with higher peak IL-6 (p<0.001) and CD4+ expansion.",
+    "location": "abstract (RESULTS)"
+  },
+  "checked": ["title", "abstract"],
+  "full_text_checked": false,
+  "numbers_not_in_source": ["17"],
+  "note": "Misquoted figure: the closest passage, in the abstract (RESULTS), is 98% similar but does not contain 17. Quote `best_match.text` with the source's numbers, not your wording. The full text was not searched (Europe PMC has no open-access full text for PMC9900001), so it may contain the exact wording. Read it before quoting: https://pmc.ncbi.nlm.nih.gov/articles/PMC9900001/.",
+  "title": "Early cytokine release syndrome after CD19-directed CAR T-cell therapy: a retrospective cohort study.",
+  "authors": ["Nguyen AT", "Okafor BC", "Example CAR-T Outcomes Network"],
+  "journal": "Journal of example immunotherapy",
+  "pub_date": "2024 Mar",
+  "doi": "10.5555/example.2024.008123",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/90000001/",
+  "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9900001/"
+}
+```
+
 **A real tool result**, from `get_protein(accession="P01308", max_sequence_length=24)` (function text shortened here):
 
 ```json
@@ -195,6 +227,8 @@ flowchart LR
     server --> trials["clinicaltrials.py"]
     server --> uniprot["uniprot.py"]
     server --> openfda["openfda.py"]
+    server --> quotes["quotes.py"]
+    quotes --> pubmed & europepmc
     pubmed -. "≤ 3 req/s (10 with key)" .-> limiter["ratelimit.py"]
     pubmed & europepmc & trials & uniprot & openfda --> http["_http.py<br/>timeouts · retries · error mapping"]
     http <-. "opt-in" .-> cache[("_cache.py<br/>on-disk response cache")]
@@ -209,6 +243,7 @@ src/biomed_mcp/
 ├── clinicaltrials.py   # /api/v2/studies search and single-study lookup
 ├── uniprot.py          # /uniprotkb/search and /uniprotkb/{accession}
 ├── openfda.py          # /drug/label.json lookup and best-label ranking
+├── quotes.py           # verify_quote: a quoted passage against the abstract and full text
 ├── _http.py            # shared client factory, retries, HTTP status → error mapping
 ├── _cache.py           # opt-in on-disk response cache used by _http.get
 ├── ratelimit.py        # asyncio rate limiter used for NCBI
@@ -216,7 +251,7 @@ src/biomed_mcp/
 └── errors.py           # BiomedError → InvalidInputError / NotFoundError / UpstreamError
 ```
 
-Each data source is one self-contained module of plain async functions. A function's signature (with `Annotated` pydantic constraints) becomes the tool's input schema, its docstring becomes the tool description, and its pydantic return model becomes the output schema. `server.py` only registers them, so the same functions are usable directly from Python (see [`examples/direct_calls.py`](examples/direct_calls.py)).
+Each data source is one self-contained module of plain async functions. A function's signature (with `Annotated` pydantic constraints) becomes the tool's input schema, its docstring becomes the tool description, and its pydantic return model becomes the output schema. `server.py` only registers them, so the same functions are usable directly from Python (see [`examples/direct_calls.py`](examples/direct_calls.py)). `quotes.py` is the one module without an API of its own: it reads the paper through `pubmed.py` and `europepmc.py`.
 
 ## Design notes
 
@@ -228,6 +263,7 @@ The reasoning behind these choices, and what the real APIs taught me, is in the 
 - **Compact output.** Searches return summaries; detail tools return one record. Long text (abstracts, eligibility criteria, label sections, function annotations) is truncated at a word boundary with an explicit `… [truncated, N more characters]` marker, and lists are capped (authors, outcomes, sites). Where the API supports it, only the needed fields are requested (UniProt `fields`, ClinicalTrials.gov `fields`), which also keeps responses small.
 - **Full text on a budget.** `get_europepmc_full_text` flattens the JATS XML into Markdown-style text with numbered headings (`2.1 Cohort`), drops tables, figures, file links and references unless asked, and cuts the result to `max_chars` (20,000 by default). The `outline` lists every section, so an agent can request just `["methods"]` or `["3.1"]` instead of paging through a whole article.
 - **Citations.** Every record includes a canonical `url` (PubMed, Europe PMC, ClinicalTrials.gov, UniProt, DailyMed); searches add a `search_url` that reproduces the query on the source website, and PubMed records include DOI and a PubMed Central link when free full text exists.
+- **Quote checks.** `verify_quote` searches the PubMed title and abstract first and, unless they already match word for word, the open-access full text from Europe PMC (abstract, sections, captions and tables; not the references). *Verbatim* means the same characters, whitespace aside. Otherwise both texts are normalised (Unicode NFKC, Unicode dashes and quotation marks folded, case folded, punctuation dropped, whitespace collapsed), and every sentence, or run of up to six consecutive sentences, is scored with `difflib.SequenceMatcher` against the quote's best-aligned stretch of the same length. A best score of 0.9 or more is *approximate*: that accepts a changed number or one swapped word in a sentence-length quote, and rejects a sentence that only shares the quote's frame. A ratio measures wording, not meaning (*least common* for *most common* still scores about 0.95), so an approximate match always returns the source's own sentence to quote instead, and figures are compared separately: `numbers_not_in_source` lists any number in the quote that the source passage lacks (*17%* quoted for *71%* scores 0.98 but is flagged). When the full text cannot be read (no PMCID, not open access, Europe PMC down), the result says so: a miss is reported as a miss in the title and abstract, never as a passage the paper lacks.
 - **Error handling.** Expected failures raise typed `BiomedError`s whose messages are written for the model: which source failed, why, and what to try next (for example, *"'EGFR' is not a UniProtKB accession … Use search_proteins to look up a protein or gene name"*). MCP clients receive them as `isError: true` tool results. Unexpected exceptions are logged and returned as a clear internal-error message instead of a stack trace.
 - **Input validation.** The same `Annotated` constraints are enforced whether a tool is called through MCP (FastMCP's argument model) or directly from Python (`pydantic.validate_call`), and they are published in the input schema so the model can see them up front. Identifiers are checked against their official formats (PMID, NCT ID, UniProt accession) before any request is made, and drug names are allow-listed so they cannot inject openFDA query syntax.
 - **Safety and privacy.** All tools are read-only. XML is parsed with `defusedxml`. Trial records are returned without investigator or site contact details. Error messages never echo request URLs, and the HTTP client's URL logging is silenced, so API keys sent as query parameters do not end up in transcripts or client logs.
